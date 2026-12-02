@@ -49,7 +49,7 @@
       <p data-i="ft_paysafe"></p>
       <div class="paylogos"><span class="pl-visa">VISA</span><span class="pl-mc"><i></i><i></i>mastercard</span><span class="pl-ap"> Pay</span><span class="pl-gp"><b>G</b>oogle Pay</span></div>
       <nav><a href="legal.html#privacy" data-i="ft_privacy"></a><a href="legal.html#terms" data-i="ft_terms"></a><a href="legal.html#refund" data-i="ft_refund"></a></nav>
-      <small dir="ltr">${esc(b.email)}</small>
+      ${b.email ? `<small dir="ltr">${esc(b.email)}</small>` : ''}
       ${b.company ? `<small>${esc(b.company)}</small>` : ''}
     </div></footer>`;
     return `<footer class="foot"><div class="wrap">
@@ -64,7 +64,7 @@
       <p data-i="ft_paysafe"></p>
       <div class="paylogos" style="justify-content:flex-start"><span>VISA</span><span>Mastercard</span><span> Pay</span><span>G Pay</span></div>
       <nav><a href="legal.html#contact" data-i="nav_contact"></a><a href="legal.html#privacy" data-i="ft_privacy"></a><a href="legal.html#terms" data-i="ft_terms"></a><a href="legal.html#refund" data-i="ft_refund"></a></nav>
-      <small dir="ltr">${esc(b.email)} · ${esc(b.domain)}</small>
+      ${b.email || b.domain ? `<small dir="ltr">${esc([b.email, b.domain].filter(Boolean).join(' · '))}</small>` : ''}
       ${b.company ? `<small>${esc(b.company)}</small>` : ''}
     </div></footer>`;
   }

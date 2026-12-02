@@ -22,8 +22,8 @@ window.SITE = {
   brand: {
     name: 'ايمت',            // اسم المنصة يظهر بكل مكان
     prefix: 'منصة',          // الكلمة الصغيرة فوق الشعار
-    domain: 'aymt.app',      // دومينك (غيّره لما تربط دومين)
-    email: 'hello@aymt.app',
+    domain: '',              // دومينك لما تربط واحد، مثلاً example.com (فارغ = ما يظهر)
+    email: '',               // إيميل التواصل (فارغ = ما يظهر)
     whatsapp: '9647800000000', // رقم واتساب بدون + (غيّره لرقمك)
     instagram: 'aymanhasan44',
     appStoreUrl: '',          // رابط تطبيقك على App Store إن وجد

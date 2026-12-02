@@ -167,7 +167,7 @@
   }
   function ics() {
     const [s, e] = range();
-    const body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//aymt//invite//AR', 'BEGIN:VEVENT', 'UID:' + (inv.id || 'x') + '@' + S.brand.domain,
+    const body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//aymt//invite//AR', 'BEGIN:VEVENT', 'UID:' + (inv.id || 'x') + '@' + (S.brand.domain || location.host),
       'DTSTAMP:' + stamp(new Date()), 'DTSTART:' + stamp(s), 'DTEND:' + stamp(e), 'SUMMARY:' + (inv.title || '') + ' ' + nameLine(),
       'LOCATION:' + [inv.venue, inv.address].filter(Boolean).join(' - '), 'DESCRIPTION:' + location.href.split('#')[0], 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([body], { type: 'text/calendar' })); a.download = 'invite.ics'; a.click();

@@ -44,7 +44,7 @@
     document.getElementById('chatNames').textContent = L(SAMPLE);
     document.getElementById('chatTitle').textContent = (I18N.lang === 'en' ? 'Wedding · ' : I18N.lang === 'ku' ? 'بانگهێشتی ئاهەنگ · ' : 'عرس ') + L(SAMPLE);
     document.getElementById('chatDate').textContent = I18N.lang === 'en' ? 'Thursday · Yaqout Hall' : I18N.lang === 'ku' ? 'پێنجشەممە · هۆڵی یاقووت' : 'الخميس • قاعة الياقوت';
-    document.getElementById('chatDomain').textContent = S.brand.domain;
+    document.getElementById('chatDomain').textContent = S.brand.domain || location.host;
     document.getElementById('chatThumb').innerHTML = T.sceneHTML(T.byId('rose-door'), { names: L(SAMPLE) });
 
     // المزايا

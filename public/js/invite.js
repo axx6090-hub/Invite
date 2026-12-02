@@ -141,7 +141,7 @@
         <a class="ibtn" href="order.html?tpl=${tp.id}">${t('i_make')}</a><br>${t('i_kinds')}</footer>
       ${has('music') && inv.music ? `<button class="music-btn off${demoId ? ' up' : ''}" id="musicBtn" aria-label="${t('i_music')}">🎵</button><div id="player" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;bottom:0"></div>` : ''}
       ${demoId ? `<div class="demo-bar" id="demoBar"><div>${t('i_demo_bar')} «${esc(L(tp.name))}»؟<small>${t('i_demo_sub')} · ${t('i_demo_only')}</small></div>
-        <a href="order.html?tpl=${tp.id}&occ=${tp.occ}">${t('i_order_it')}</a>${S.brand.whatsapp ? `<a class="wa" href="https://wa.me/${S.brand.whatsapp}?text=${encodeURIComponent('مرحباً، عجبني قالب «' + L(tp.name) + '» وأريد أطلب دعوة')}" target="_blank" rel="noopener">💬</a>` : ''}
+        <a href="order.html?tpl=${tp.id}&occ=${tp.occ}">${t('i_order_it')}</a>${S.brand.whatsapp ? `<a class="wa" href="https://wa.me/${S.brand.whatsapp}?text=${encodeURIComponent('هلا، حبّيت تصميم «' + L(tp.name) + '» وأريد أسوّي دعوة بيه')}" target="_blank" rel="noopener">💬</a>` : ''}
         <button onclick="this.parentNode.remove()" aria-label="×">×</button></div>` : ''}
     `;
     wire();

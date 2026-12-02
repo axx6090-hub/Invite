@@ -256,8 +256,10 @@ html[dir=rtl] .plan .price{text-align:right}
 .toast.show{opacity:1}
 
 /* ---------- لوحة التحكم ---------- */
-.edit-layout{display:grid;gap:20px;padding:18px 0 80px}
-@media (min-width:1000px){.edit-layout{grid-template-columns:1fr 380px;align-items:start}.preview-col{position:sticky;top:84px}}
+.edit-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding:18px 0 80px}
+.edit-layout>*,.epanel>*,.linkbox>*{min-width:0}
+.gtable-wrap{overflow-x:auto;border-radius:16px}
+@media (min-width:1000px){.edit-layout{grid-template-columns:minmax(0,1fr) 380px;align-items:start}.preview-col{position:sticky;top:84px}}
 .etabs{display:flex;gap:6px;overflow-x:auto;background:#fff;border-radius:16px;padding:6px;box-shadow:var(--shadow);margin-bottom:14px}
 .etabs button{border:0;background:none;border-radius:12px;padding:9px 14px;white-space:nowrap;color:var(--muted);font-weight:500}
 .etabs button[aria-selected=true]{background:var(--ink);color:#fff}

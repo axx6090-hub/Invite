@@ -52,6 +52,13 @@
 
   function nameLine() { return inv.n2 ? `${inv.n1} & ${inv.n2}` : inv.n1; }
 
+  function fmtTime(v) {
+    const m = /^(\d{1,2}):(\d{2})$/.exec(String(v || '').trim()); if (!m) return v || '';
+    const h = +m[1], h12 = h % 12 || 12, pm = h >= 12;
+    if (I18N.lang === 'en') return `${h12}:${m[2]} ${pm ? 'PM' : 'AM'}`;
+    const ar = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+    return `${ar(h12)}:${ar(m[2])} ${I18N.lang === 'ku' ? (pm ? 'ئێوارە' : 'بەیانی') : (pm ? 'مساءً' : 'صباحاً')}`;
+  }
   function fmtDate() {
     if (!inv.date) return '';
     const d = new Date(inv.date + 'T' + (inv.time || '19:00'));
@@ -72,7 +79,7 @@
     U.loadFonts([inv.fontNames || tp.font, inv.fontBody || 'Amiri']);
     document.title = (inv.title ? inv.title + ' ' : '') + nameLine();
 
-    const hint = tp.scene === 'door' ? t('i_tap') + ' ×3' : t('i_tap');
+    const hint = tp.scene === 'door' && !tp.cover ? t('i_knock') : t('i_tap');
     const dateTxt = fmtDate();
     const notes = (inv.notes || '').split('\n').map(s => s.trim()).filter(Boolean);
     const gal = (inv.gallery || '').split('\n').map(s => s.trim()).filter(s => /^https?:\/\//.test(s));
@@ -83,12 +90,14 @@
     app.innerHTML = `
       <div class="opening" id="opening" role="button" aria-label="${t('i_tap')}">
         ${T.sceneHTML(tp, { names: esc(nameLine()), hint: esc(inv.title || ''), mono: esc((inv.n1 || '✦')[0] + (inv.n2 ? ' ' + inv.n2[0] : '')) })}
-        ${tp.scene === 'door' ? '<div class="knocks"><i></i><i></i><i></i></div>' : `<div class="tap-hint">${hint}</div>`}
+        ${tp.scene === 'door' && !tp.cover ? '<div class="knocks"><i></i><i></i><i></i></div>' : ''}<div class="tap-hint${tp.scene === 'door' && !tp.cover ? ' up' : ''}">${hint}</div>
       </div>
       ${guest && has('private') ? `<div class="private">${t('i_private')}<b>${esc(guest)}</b></div>` : ''}
       ${!inv.paid && !demoId ? `<div class="private" style="background:#2a2140">${t('i_unpaid')}</div>` : ''}
       <main>
         <section class="ihero">
+          <div class="ihero-bg" aria-hidden="true">${T.sceneHTML(tp, { open: true })}</div>
+          <div class="flowers" aria-hidden="true">${Array.from({ length: 14 }, (_, i) => `<i style="left:${(i * 29) % 96}%;animation-delay:${(i * .7).toFixed(1)}s;animation-duration:${7 + (i % 5)}s;font-size:${12 + (i % 4) * 4}px">${'❀✿❁✽'[i % 4]}</i>`).join('')}</div>
           <p class="ttl">${esc(inv.title)}</p><div class="orn">✿</div>
           <h1 class="names">${esc(inv.n1)}${inv.n2 ? `<span class="amp">&</span>${esc(inv.n2)}` : ''}</h1>
           <p class="date">${esc(dateTxt)}</p><p style="margin:0">${esc(inv.timeText || '')}</p>
@@ -106,7 +115,7 @@
 
         ${inv.date ? `<section class="blk reveal"><h2>${t('i_countdown')}</h2><div class="cd" id="cd"></div></section>` : ''}
 
-        ${prog.length ? `<section class="card reveal"><h2>❧ ${t('i_program')} ❧</h2><div class="timeline">${prog.map(x => `<div><b dir="ltr">${esc(x.time)}</b>${esc(x.label)}</div>`).join('')}</div></section>` : ''}
+        ${prog.length ? `<section class="card reveal"><h2>❧ ${t('i_program')} ❧</h2><div class="timeline">${prog.map(x => `<div><b>${esc(fmtTime(x.time))}</b>${esc(x.label)}</div>`).join('')}</div></section>` : ''}
 
         ${inv.venue ? `<section class="card reveal"><h2>${t('i_venue')}</h2><p style="font-size:22px;margin:0">${esc(inv.venue)}</p><p style="margin:0 0 14px;opacity:.8">${esc(inv.address || '')}</p>
           ${inv.maps ? `<a class="ibtn" href="${esc(inv.maps)}" target="_blank" rel="noopener">📍 ${t('i_map')}</a>` : ''}</section>` : ''}

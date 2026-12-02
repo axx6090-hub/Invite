@@ -55,10 +55,10 @@
     const lists = { basic: ['pb1', 'pb2', 'pb3', 'pb4'], full: ['pf1', 'pf2', 'pf3', 'pf4', 'pf5', 'pf6'], vip: ['pv1', 'pv2', 'pv3', 'pv4', 'pv5', 'pv6', 'pv7', 'pv8', 'pv9', 'pv10'] };
     document.getElementById('plans').innerHTML = ['basic', 'full', 'vip'].map(k => `
       <div class="plan ${P[k].popular ? 'pop' : ''}">${P[k].popular ? `<span class="tagp">${t('popular')}</span>` : ''}
-        <div class="em">${P[k].icon}</div><h3>${t('pkg_' + k)}</h3><p class="d">${t('pkg_' + k + '_d')}</p>
-        <div class="price">${U.price(P[k].price)}</div>
-        <ul>${lists[k].map(x => `<li>${t(x)}</li>`).join('')}</ul>
-        <a class="btn ${P[k].popular ? '' : 'ghost'}" href="order.html?buy=1&pkg=${k}">${t('start_pkg')}</a></div>`).join('');
+        <div class="plan-head"><div class="em">${P[k].icon}</div><h3>${t('pkg_' + k)}</h3><p class="d">${t('pkg_' + k + '_d')}</p>
+        <div class="price">${U.price(P[k].price)}</div></div>
+        <div class="plan-body"><ul>${lists[k].map(x => `<li>${U.ico('check', 'ico ck')}<span>${t(x)}</span></li>`).join('')}</ul>
+        <a class="btn ${P[k].popular ? '' : 'ghost'}" href="order.html?buy=1&pkg=${k}">${t('start_pkg')}</a></div></div>`).join('');
 
     document.getElementById('stickyBtn').textContent = t('sticky') + ' ' + U.price(P.basic.price);
     const wa = document.getElementById('stickyWa');
@@ -66,12 +66,12 @@
   }
 
   const FEATS = [
-    ['rsvp', '✅'], ['private', '🔐'], ['music', '🎵'], ['album', '📸'], ['edit', '✏️'], ['font', '🔤'], ['qr', '🎟️'], ['wish', '💌']
+    ['rsvp', 'rsvp'], ['private', 'lock'], ['music', 'music'], ['album', 'camera'], ['edit', 'pen'], ['font', 'type'], ['qr', 'qr'], ['wish', 'wish']
   ];
   let cur = 'rsvp';
   function renderFeatures() {
     document.getElementById('featTabs').innerHTML = FEATS.map(([k, ic]) =>
-      `<button class="tab" role="tab" aria-selected="${k === cur}" data-f="${k}"><span class="ti">${ic}</span><span><strong>${t('f_' + k)}</strong><span>${t('f_' + k + '_s')}</span></span></button>`).join('');
+      `<button class="tab" role="tab" aria-selected="${k === cur}" data-f="${k}"><span class="ti">${U.ico(ic)}</span><span><strong>${t('f_' + k)}</strong><span>${t('f_' + k + '_s')}</span></span></button>`).join('');
     document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { cur = b.dataset.f; renderFeatures(); });
     const ic = FEATS.find(f => f[0] === cur)[1];
     let body = '';
@@ -85,7 +85,7 @@
       case 'private':
         body = `<div class="box" style="text-align:center"><small style="opacity:.75">${t('i_private')}</small><div style="font-family:'Aref Ruqaa';font-size:30px">السيد أحمد وعائلته</div><div style="opacity:.8;font-size:13px;direction:ltr">${esc(S.brand.domain)}/i/…?g=ahmad</div></div>`; break;
       case 'music':
-        body = `<div class="box" style="display:flex;gap:12px;align-items:center"><div style="width:54px;height:54px;border-radius:14px;background:var(--pink);display:grid;place-items:center;font-size:24px">🎵</div><div style="flex:1"><b>♫ ♫ ♫</b><div style="height:6px;background:rgba(255,255,255,.15);border-radius:4px;margin-top:8px"><div style="width:38%;height:100%;background:var(--sun);border-radius:4px"></div></div></div><span>0:42</span></div>`; break;
+        body = `<div class="box" style="display:flex;gap:12px;align-items:center"><div style="width:54px;height:54px;border-radius:14px;background:var(--pink);display:grid;place-items:center;color:#fff">${U.ico('music')}</div><div style="flex:1"><b>♫ ♫ ♫</b><div style="height:6px;background:rgba(255,255,255,.15);border-radius:4px;margin-top:8px"><div style="width:38%;height:100%;background:var(--sun);border-radius:4px"></div></div></div><span>0:42</span></div>`; break;
       case 'album':
         body = `<div class="box" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">${['#f7b2c4', '#a8e6d6', '#ffd58a', '#c7bfff', '#ffb38a', '#9fd3ff'].map(c => `<div style="aspect-ratio:1;border-radius:10px;background:${c}"></div>`).join('')}</div>`; break;
       case 'edit':
@@ -98,8 +98,8 @@
       case 'wish':
         body = `<div class="box glist" style="margin:0"><div><span class="av">أ</span>ألف مبروك، فرحتكم فرحتنا 🤍</div><div><span class="av">ر</span>الله يتمم عليكم بخير</div><div><span class="av">ح</span>عقبال الذرية الصالحة</div></div>`; break;
     }
-    document.getElementById('featPanel').innerHTML = `<div class="ph"><span style="font-size:26px">${ic}</span><div><small>${t('ft_selected')}</small><strong>${t('f_' + cur)}</strong></div></div>${body}
-      <div class="note">💡 <span>${t('demo_' + cur + '_note')}</span></div>`;
+    document.getElementById('featPanel').innerHTML = `<div class="ph"><span class="ph-ic">${U.ico(ic)}</span><div><small>${t('ft_selected')}</small><strong>${t('f_' + cur)}</strong></div></div>${body}
+      <div class="note">${U.ico('bulb')}<span>${t('demo_' + cur + '_note')}</span></div>`;
   }
 
   // فيديو لوحة التحكم إذا موجود

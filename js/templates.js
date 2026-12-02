@@ -96,6 +96,130 @@
     { id: 'party',      ar: 'حفلة', ku: 'ئاهەنگ', en: 'Party' }
   ];
 
+  /* ---------- رسومات SVG أصلية لايمت (باب، ستارة) ---------- */
+  let UID = 0;
+  function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  const f1 = n => Math.round(n * 10) / 10;
+  const GREENS = ['#2f5a2c', '#3f6e35', '#4f7f3d', '#5f8f47', '#2a4d27', '#6d9a4f'];
+
+  // نقاط على طول القوس والجوانب حتى تنمو عليها النبتة
+  function vinePoints(r) {
+    const pts = [];
+    for (let i = 0; i <= 22; i++) { const a = Math.PI + (i / 22) * Math.PI; pts.push([200 + 150 * Math.cos(a), 272 + 150 * Math.sin(a)]); }
+    for (let y = 280; y <= 660; y += 22) { pts.push([42 + r() * 22, y]); pts.push([358 - r() * 22, y]); }
+    for (let x = 0; x <= 400; x += 26) pts.push([x, 40 + r() * 70]);
+    return pts;
+  }
+  const VCACHE = {};
+  function vines(seed, flowerFill) {
+    const key = seed + flowerFill; if (VCACHE[key]) return VCACHE[key];
+    const r = rng(seed); const lv = GREENS.map(() => ''); let fl = '', ce = '';
+    vinePoints(r).forEach(([x, y]) => {
+      const n = 3 + Math.floor(r() * 3);
+      for (let i = 0; i < n; i++) {
+        const cx = x + (r() - .5) * 46, cy = y + (r() - .5) * 40, a = r() * Math.PI, L = 5 + r() * 6, W = 2.6 + r() * 2.4;
+        const ex = Math.cos(a) * L, ey = Math.sin(a) * L, nx = -Math.sin(a) * W * 2, ny = Math.cos(a) * W * 2;
+        lv[Math.floor(r() * GREENS.length)] += `M${f1(cx - ex)},${f1(cy - ey)}q${f1(ex + nx)},${f1(ey + ny)} ${f1(2 * ex)},${f1(2 * ey)}q${f1(-ex - nx)},${f1(-ey - ny)} ${f1(-2 * ex)},${f1(-2 * ey)}z`;
+      }
+      if (r() < .55) { const m = 1 + Math.floor(r() * 2); for (let i = 0; i < m; i++) {
+        const fx = f1(x + (r() - .5) * 40), fy = f1(y + (r() - .5) * 34), sz = 2.4 + r() * 2.2;
+        fl += `<circle cx="${fx}" cy="${fy}" r="${f1(sz)}" stroke-width="${f1(sz * 1.7)}" stroke-dasharray="0 ${f1(sz * 1.2566)}"/>`;
+        ce += `M${fx},${fy}h.01`;
+      } }
+    });
+    return (VCACHE[key] = `<g class="vines">${lv.map((d, i) => d && `<path d="${d}" fill="${GREENS[i]}"/>`).join('')}<g fill="none" stroke="${flowerFill}" stroke-linecap="round">${fl}</g><path d="${ce}" stroke="rgba(255,240,200,.95)" stroke-width="2.4" stroke-linecap="round"/></g>`);
+  }
+  function carving(x, y, w, h) {
+    const cx = x + w / 2, s = Math.min(w, h);
+    const d = `M${cx},${y + h - 8} C${cx},${y + h * .6} ${cx},${y + h * .35} ${cx},${y + 10}
+      M${cx},${y + h * .72} c${-s * .32},${-s * .05} ${-s * .4},${-s * .3} ${-s * .2},${-s * .36} c${s * .12},-${s * .03} ${s * .16},${s * .1} ${s * .06},${s * .14}
+      M${cx},${y + h * .72} c${s * .32},${-s * .05} ${s * .4},${-s * .3} ${s * .2},${-s * .36} c${-s * .12},-${s * .03} ${-s * .16},${s * .1} ${-s * .06},${s * .14}
+      M${cx},${y + h * .42} c${-s * .3},${-s * .04} ${-s * .36},${-s * .28} ${-s * .18},${-s * .33} c${s * .1},-${s * .02} ${s * .14},${s * .09} ${s * .05},${s * .12}
+      M${cx},${y + h * .42} c${s * .3},${-s * .04} ${s * .36},${-s * .28} ${s * .18},${-s * .33} c${-s * .1},-${s * .02} ${-s * .14},${s * .09} ${-s * .05},${s * .12}`;
+    return `<path d="${d}" fill="none" stroke="rgba(0,0,0,.38)" stroke-width="3" stroke-linecap="round"/>
+      <path d="${d}" fill="none" stroke="rgba(255,230,190,.16)" stroke-width="1.4" stroke-linecap="round" transform="translate(-1,-1)"/>
+      <circle cx="${cx}" cy="${y + 12}" r="5" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="2.4"/>`;
+  }
+  function leaf(side, id) {
+    const L = side === 'l';
+    const x0 = L ? 80 : 200, x1 = L ? 200 : 320;
+    const shape = L ? 'M80,640 V272 A120,120 0 0 1 200,152 V640 Z' : 'M200,640 V152 A120,120 0 0 1 320,272 V640 Z';
+    const px = x0 + 16, pw = 88;
+    let grain = ''; for (let gx = x0 + 6; gx < x1; gx += 9) grain += `<line x1="${gx}" y1="150" x2="${gx + 2}" y2="640" stroke="rgba(0,0,0,.07)" stroke-width="1.2"/>`;
+    const hx = L ? 190 : 206;
+    return `<g class="lf ${side}">
+      <path d="${shape}" fill="url(#wd${id})"/>${grain}
+      <path d="${L ? `M${px},420 V250 A${pw / 2 + 30},${pw / 2 + 30} 0 0 1 ${px + pw},212 V420 Z` : `M${px},420 V212 A${pw / 2 + 30},${pw / 2 + 30} 0 0 1 ${px + pw},250 V420 Z`}" fill="rgba(0,0,0,.12)" stroke="rgba(0,0,0,.35)" stroke-width="2.5"/>
+      ${carving(px, 226, pw, 186)}
+      <rect x="${px}" y="448" width="${pw}" height="160" rx="6" fill="rgba(0,0,0,.12)" stroke="rgba(0,0,0,.35)" stroke-width="2.5"/>
+      ${carving(px, 454, pw, 150)}
+      <rect x="${L ? 80 : 296}" y="300" width="24" height="9" rx="3" fill="#2b241f"/><rect x="${L ? 80 : 296}" y="560" width="24" height="9" rx="3" fill="#2b241f"/>
+      <rect x="${hx - 5}" y="392" width="10" height="70" rx="4" fill="#2b241f"/>
+      <circle cx="${hx}" cy="440" r="9" fill="none" stroke="var(--gold)" stroke-width="3"/>
+      <path d="${shape}" fill="url(#sh${id})"/>
+    </g>`;
+  }
+  function doorSVG(t) {
+    const id = ++UID, seed = t.id.split('').reduce((a, c) => a + c.charCodeAt(0), 7);
+    const flowerFill = t.pal.accent;
+    return `<svg class="art" viewBox="0 0 400 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <pattern id="bk${id}" width="64" height="32" patternUnits="userSpaceOnUse"><rect width="64" height="32" fill="#d9c7a7"/>
+          <path d="M0,0.5 H64 M0,16.5 H64 M0.5,0 V16 M32.5,16 V32" stroke="rgba(90,60,30,.22)" stroke-width="1.4"/></pattern>
+        <linearGradient id="wd${id}" x1="0" x2="1"><stop offset="0" style="stop-color:var(--wood)" stop-opacity="1"/><stop offset=".5" stop-color="#fff" stop-opacity=".0"/><stop offset="1" style="stop-color:var(--wood)"/></linearGradient>
+        <linearGradient id="sh${id}" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".45" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
+        <radialGradient id="gl${id}" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#fffbe9"/><stop offset=".45" stop-color="#f6dca2"/><stop offset="1" stop-color="#b98a4e"/></radialGradient>
+        <clipPath id="cp${id}"><path d="M80,640 V272 A120,120 0 0 1 320,272 V640 Z"/></clipPath>
+      </defs>
+      <rect width="400" height="720" fill="url(#bk${id})"/>
+      <rect y="660" width="400" height="60" fill="#b9a688"/>
+      <g clip-path="url(#cp${id})">
+        <rect x="70" y="140" width="260" height="520" fill="url(#gl${id})"/>
+        <path d="M100,640 L175,430 H225 L300,640 Z" fill="#e8d9bd" opacity=".9"/>
+        <path d="M150,430 V350 A50,50 0 0 1 250,350 V430" fill="none" stroke="rgba(160,120,70,.45)" stroke-width="5"/>
+        <ellipse cx="110" cy="560" rx="40" ry="70" fill="#5f8f47" opacity=".75"/><ellipse cx="290" cy="560" rx="40" ry="70" fill="#4f7f3d" opacity=".75"/>
+        <circle cx="200" cy="330" r="60" fill="#fff" opacity=".35"/>
+        <g class="leaves">${leaf('l', id)}${leaf('r', id)}</g>
+      </g>
+      <path d="M80,640 V272 A120,120 0 0 1 320,272 V640" fill="none" stroke="#e8dcc4" stroke-width="30"/>
+      <path d="M80,640 V272 A120,120 0 0 1 320,272 V640" fill="none" stroke="rgba(90,60,30,.35)" stroke-width="30" stroke-dasharray="2 26"/>
+      <path d="M65,640 V272 A135,135 0 0 1 335,272 V640" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="2"/>
+      <rect x="44" y="636" width="312" height="26" rx="4" fill="#cdbb9c"/><rect x="44" y="658" width="312" height="5" fill="rgba(0,0,0,.12)"/>
+      ${vines(seed, flowerFill)}
+    </svg>`;
+  }
+  function curtainSVG(t) {
+    const id = ++UID;
+    let pleats = '';
+    for (let i = 0; i < 6; i++) pleats += `<path d="M${i * 36},0 Q${i * 36 + 8},360 ${i * 36 - 6},720" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="10"/><path d="M${i * 36 + 16},0 Q${i * 36 + 22},360 ${i * 36 + 12},720" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="6"/>`;
+    const drape = side => {
+      const L = side === 'l';
+      const shape = L ? 'M0,0 H214 Q205,300 150,470 Q190,600 214,720 H0 Z' : 'M400,0 H186 Q195,300 250,470 Q210,600 186,720 H400 Z';
+      return `<g class="dr ${side}"><path d="${shape}" fill="url(#cv${id})"/>
+        <g clip-path="url(#dc${side}${id})" transform="${L ? '' : 'translate(186 0)'}">${pleats}</g>
+        <path d="${shape}" fill="url(#cs${id})"/>
+        <g transform="translate(${L ? 150 : 250} 470)"><ellipse rx="26" ry="9" fill="var(--gold)"/><ellipse rx="26" ry="9" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/>
+          <path d="M-4,8 h8 l7,62 h-22 Z" fill="var(--gold)"/><path d="M-11,70 h22" stroke="rgba(0,0,0,.25)" stroke-width="2" stroke-dasharray="2 2"/></g></g>`;
+    };
+    let scallop = 'M0,0 H400 V70'; for (let x = 400; x > 0; x -= 50) scallop += ` Q${x - 25},118 ${x - 50},70`; scallop += ' Z';
+    return `<svg class="art" viewBox="0 0 400 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="cv${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" style="stop-color:var(--curtain)"/><stop offset="1" style="stop-color:var(--curtain)" stop-opacity=".85"/></linearGradient>
+        <linearGradient id="cs${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".25" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+        <radialGradient id="sp${id}" cx=".5" cy=".38" r=".55"><stop offset="0" stop-color="#ffe9b8" stop-opacity=".75"/><stop offset=".5" stop-color="#7a2a20" stop-opacity=".35"/><stop offset="1" style="stop-color:var(--bg)"/></radialGradient>
+        <clipPath id="dcl${id}"><path d="M0,0 H214 Q205,300 150,470 Q190,600 214,720 H0 Z"/></clipPath>
+        <clipPath id="dcr${id}"><path d="M214,0 H0 Q9,300 64,470 Q24,600 0,720 H214 Z"/></clipPath>
+      </defs>
+      <rect width="400" height="720" style="fill:var(--bg)"/><rect width="400" height="720" fill="url(#sp${id})"/>
+      <path d="M60,720 L130,560 H270 L340,720 Z" fill="rgba(255,220,160,.12)"/>
+      ${drape('l')}${drape('r')}
+      <path d="${scallop}" style="fill:var(--curtain)"/><path d="${scallop}" fill="url(#cs${id})"/>
+      <path d="${scallop.replace(' Z', '').replace('M0,0 H400 V70', 'M400,70')}" fill="none" stroke="var(--gold)" stroke-width="5"/>
+      <path d="${scallop.replace(' Z', '').replace('M0,0 H400 V70', 'M400,78')}" fill="none" stroke="var(--gold)" stroke-width="9" stroke-dasharray="1.5 3" opacity=".8" transform="translate(0 8)"/>
+      <rect width="400" height="16" fill="var(--gold)" opacity=".85"/>
+    </svg>`;
+  }
+
   function byId(id) { return T.find(t => t.id === id) || T[0]; }
 
   /* ---------- رسم المشهد (يُستخدم للغلاف وللافتتاحية) ---------- */
@@ -114,13 +238,9 @@
     let art = '';
     switch (t.scene) {
       case 'door':
-        art = `<div class="sc-wall"></div><div class="sc-vine l"></div><div class="sc-vine r"></div>
-          <div class="sc-doorframe"><div class="leaf l"><i></i><i></i><b></b></div><div class="leaf r"><i></i><i></i><b></b></div></div>
-          <div class="sc-step"></div>`; break;
+        art = doorSVG(t); break;
       case 'curtain':
-        art = `<div class="sc-stage"></div><div class="sc-valance"></div>
-          <div class="sc-drape l"></div><div class="sc-drape r"></div>
-          <div class="sc-monogram">${opts.mono || '✦'}</div>`; break;
+        art = curtainSVG(t) + `<div class="sc-monogram">${opts.mono || '✦'}</div>`; break;
       case 'envelope':
         art = `<div class="sc-env"><div class="env-back"></div><div class="env-letter"></div><div class="env-front"></div>
           <div class="env-flap"></div><div class="env-seal">${opts.mono || '✦'}</div></div>`; break;
@@ -143,7 +263,7 @@
       case 'cap':
         art = `<div class="sc-sky"></div><div class="sc-cap"><div class="cap-top"></div><div class="cap-base"></div><div class="cap-tassel"></div></div>`; break;
     }
-    return `<div class="scene scn-${t.scene}" style="${vars}">${art}${label(names, hint)}</div>`;
+    return `<div class="scene scn-${t.scene}${opts.open ? ' open' : ''}" style="${vars}">${art}${label(names, hint)}</div>`;
   }
   function label(names, hint) {
     if (!names && !hint) return '';

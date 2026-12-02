@@ -131,3 +131,17 @@
 
 /* حالة الغلاف (بطاقات القوالب): بلا تفاعل */
 .cover .scene *{pointer-events:none}
+
+/* ---- رسومات SVG (باب وستارة) ---- */
+.scene .art{position:absolute;inset:0;width:100%;height:100%;display:block}
+.art .lf{transition:transform 1.8s cubic-bezier(.6,0,.3,1);transform-box:fill-box}
+.art .lf.l{transform-origin:left center}
+.art .lf.r{transform-origin:right center}
+.scene.open .art .lf.l{transform:scaleX(.08) skewY(-3deg)}
+.scene.open .art .lf.r{transform:scaleX(.08) skewY(3deg)}
+.scene.knock .art .leaves{animation:knock .25s}
+.art .leaves{transform-box:fill-box;transform-origin:center}
+.art .dr{transition:transform 2s cubic-bezier(.7,0,.3,1)}
+.scene.open .art .dr.l{transform:translateX(-215px)}
+.scene.open .art .dr.r{transform:translateX(215px)}
+.scn-curtain .sc-monogram{top:34%;background:rgba(0,0,0,.18);box-shadow:0 0 24px rgba(0,0,0,.35)}

@@ -81,3 +81,19 @@ form.rsvp textarea{min-height:80px}
 .reveal{opacity:0;transform:translateY(24px);transition:all .9s ease}
 .reveal.in{opacity:1;transform:none}
 .msg{text-align:center;padding:80px 20px;font-family:'Readex Pro'}
+
+/* خلفية الهيرو: المشهد مفتوح + ورود طايرة */
+.ihero{overflow:hidden}
+.ihero-bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.ihero-bg .scene{width:100%;height:100%}
+.ihero-bg .scene .art .lf,.ihero-bg .scene .art .dr{transition:none}
+.ihero-bg::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 55% at 50% 48%,color-mix(in srgb,var(--paper) 92%,transparent),color-mix(in srgb,var(--paper) 55%,transparent) 70%,color-mix(in srgb,var(--paper) 20%,transparent))}
+.ihero>*:not(.ihero-bg):not(.flowers){position:relative;z-index:2}
+.ihero .scroll-hint{position:absolute}
+.ihero .names,.ihero .date{text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.flowers{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.flowers i{position:absolute;top:-30px;color:var(--accent);opacity:.75;font-style:normal;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110svh) rotate(300deg)}}
+.tap-hint.up{bottom:calc(4% + 24px)}
+@media (prefers-reduced-motion:reduce){.flowers{display:none}}

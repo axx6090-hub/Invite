@@ -330,3 +330,19 @@ html[dir=rtl] .plan .price{text-align:right}
 .foot .soc a{display:inline-flex;align-items:center;gap:8px}
 .plan ul li{display:flex;gap:8px;align-items:flex-start}
 .plan ul li .ck{width:22px;height:22px;margin-top:1px;color:var(--pink);background:#fff0f4;border-radius:50%;padding:5px;stroke-width:3}
+
+/* معرض القوالب */
+.kicker{text-align:center;color:var(--pink);font-weight:600;font-size:13px;margin:0}
+.tg-h1{text-align:center;font-size:clamp(26px,7vw,40px);margin:6px 0 4px}
+.tg-count{text-align:center;color:var(--muted);font-size:14px;margin:0 0 14px}
+.grid-t.tgs{grid-template-columns:1fr;gap:30px;max-width:520px;margin:0 auto}
+@media(min-width:900px){.grid-t.tgs{grid-template-columns:1fr 1fr;max-width:1040px}}
+.tg-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative;padding:14px 12px 10px;border-radius:22px;background:#fff;box-shadow:var(--shadow);color:inherit}
+.tg-th{position:relative;aspect-ratio:9/15;border-radius:16px;overflow:hidden;display:block}
+.tg-th .scene{width:100%;height:100%}
+.tg-th small{position:absolute;top:8px;inset-inline-end:8px;z-index:40;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:2px 8px;border-radius:999px}
+.tg-n{position:absolute;left:6%;right:6%;top:40%;z-index:40;text-align:center;font-style:normal;font-family:var(--nf),serif;font-size:22px;line-height:1.3;color:#3b2b1a;background:rgba(255,250,240,.86);border-radius:14px;padding:8px 4px}
+.tg-occ{position:absolute;top:-10px;inset-inline-start:16px;z-index:50;background:var(--pink);color:#fff;font-size:12px;font-weight:600;padding:3px 12px;border-radius:999px}
+.tg-tap{grid-column:1/-1;text-align:center;font-size:12px;color:var(--muted)}
+.tcard.tg h3{margin:12px 2px 2px;font-size:20px;font-weight:700}
+.tg-buy{display:block;text-align:center;margin-top:8px;font-size:13px;color:var(--muted);text-decoration:underline}

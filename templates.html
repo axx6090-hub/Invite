@@ -49,6 +49,7 @@
         <h3>${esc(L(tp.name))}</h3><p>${esc(L(tp.tag))}</p>
         <div class="acts"><a href="order.html?tpl=${tp.id}&occ=${tp.occ}">${t('tpl_order')}</a><a href="i.html?demo=${tp.id}">${t('tpl_preview')}</a></div>
         <a class="tg-buy" href="order.html?tpl=${tp.id}&occ=${tp.occ}&buy=1">${t('tg_buy')}</a></li>`).join('');
+  }
   render();
 })();
 </script>

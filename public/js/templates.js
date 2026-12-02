@@ -191,15 +191,15 @@
   function curtainSVG(t) {
     const id = ++UID;
     let pleats = '';
-    for (let i = 0; i < 6; i++) pleats += `<path d="M${i * 36},0 Q${i * 36 + 8},360 ${i * 36 - 6},720" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="10"/><path d="M${i * 36 + 16},0 Q${i * 36 + 22},360 ${i * 36 + 12},720" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="6"/>`;
+    for (let i = 0; i < 7; i++) pleats += `<path d="M${i * 36},0 Q${i * 36 + 8},360 ${i * 36 - 6},720" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="10"/><path d="M${i * 36 + 16},0 Q${i * 36 + 22},360 ${i * 36 + 12},720" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="6"/>`;
     const drape = side => {
       const L = side === 'l';
-      const shape = L ? 'M0,0 H214 Q205,300 150,470 Q190,600 214,720 H0 Z' : 'M400,0 H186 Q195,300 250,470 Q210,600 186,720 H400 Z';
+      const shape = L ? 'M0,0 H208 Q196,380 208,720 H0 Z' : 'M400,0 H192 Q204,380 192,720 H400 Z';
       return `<g class="dr ${side}"><path d="${shape}" fill="url(#cv${id})"/>
-        <g clip-path="url(#dc${side}${id})" transform="${L ? '' : 'translate(186 0)'}">${pleats}</g>
+        <g clip-path="url(#dc${side}${id})"><g transform="${L ? '' : 'translate(192 0)'}">${pleats}</g></g>
         <path d="${shape}" fill="url(#cs${id})"/>
-        <g transform="translate(${L ? 150 : 250} 470)"><ellipse rx="26" ry="9" fill="var(--gold)"/><ellipse rx="26" ry="9" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/>
-          <path d="M-4,8 h8 l7,62 h-22 Z" fill="var(--gold)"/><path d="M-11,70 h22" stroke="rgba(0,0,0,.25)" stroke-width="2" stroke-dasharray="2 2"/></g></g>`;
+        <g transform="translate(${L ? 22 : 378} 470)"><ellipse rx="22" ry="8" fill="var(--gold)"/><ellipse rx="22" ry="8" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/>
+          <path d="M-4,7 h8 l7,58 h-22 Z" fill="var(--gold)"/><path d="M-11,65 h22" stroke="rgba(0,0,0,.25)" stroke-width="2" stroke-dasharray="2 2"/></g></g>`;
     };
     let scallop = 'M0,0 H400 V70'; for (let x = 400; x > 0; x -= 50) scallop += ` Q${x - 25},118 ${x - 50},70`; scallop += ' Z';
     return `<svg class="art" viewBox="0 0 400 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -207,8 +207,8 @@
         <linearGradient id="cv${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" style="stop-color:var(--curtain)"/><stop offset="1" style="stop-color:var(--curtain)" stop-opacity=".85"/></linearGradient>
         <linearGradient id="cs${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".25" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
         <radialGradient id="sp${id}" cx=".5" cy=".38" r=".55"><stop offset="0" stop-color="#ffe9b8" stop-opacity=".75"/><stop offset=".5" stop-color="#7a2a20" stop-opacity=".35"/><stop offset="1" style="stop-color:var(--bg)"/></radialGradient>
-        <clipPath id="dcl${id}"><path d="M0,0 H214 Q205,300 150,470 Q190,600 214,720 H0 Z"/></clipPath>
-        <clipPath id="dcr${id}"><path d="M214,0 H0 Q9,300 64,470 Q24,600 0,720 H214 Z"/></clipPath>
+        <clipPath id="dcl${id}"><path d="M0,0 H208 Q196,380 208,720 H0 Z"/></clipPath>
+        <clipPath id="dcr${id}"><path d="M400,0 H192 Q204,380 192,720 H400 Z"/></clipPath>
       </defs>
       <rect width="400" height="720" style="fill:var(--bg)"/><rect width="400" height="720" fill="url(#sp${id})"/>
       <path d="M60,720 L130,560 H270 L340,720 Z" fill="rgba(255,220,160,.12)"/>

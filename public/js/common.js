@@ -9,6 +9,7 @@
     return S.currencies.find(x => x.code === c) || S.currencies.find(x => x.code === 'USD');
   }
   function price(usd) {
+    if (S.freeMode) return t('free');
     const c = currency();
     let v = usd * c.rate; v = Math.ceil(v / c.round) * c.round;
     const n = v.toLocaleString(I18N.lang === 'en' ? 'en-US' : 'ar-IQ-u-nu-latn', { maximumFractionDigits: c.round < 1 ? 1 : 0 });
@@ -19,6 +20,12 @@
   function ico(n, c) { return ICONS[n] ? `<svg class="${c || 'ico'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>` : ''; }
   function header(opts) {
     opts = opts || {};
+    if (opts.gallery) {
+      const other = Object.entries(I18N.langs).filter(([k]) => k !== I18N.lang).map(([k, v]) => `<button data-lang="${k}" class="hl">${v.langName}</button>`).join('<span class="hl-dot">·</span>');
+      return `<header class="hdr hdr-g"><div class="wrap">
+        <a class="logo" href="index.html"><small>${esc(S.brand.prefix)}</small><b>${esc(S.brand.name)}</b></a>
+        <div class="hdr-tools"><nav class="hl-links">${other}</nav><a class="btn sm" href="order.html" data-i="tg_create"></a></div></div></header>`;
+    }
     if (opts.bare) return `<header class="hdr-bare"><a class="logo" href="index.html"><small>${esc(S.brand.prefix)}</small><b>${esc(S.brand.name)}</b></a></header>`;
     const langs = Object.entries(I18N.langs).map(([k, v]) => `<button data-lang="${k}" class="${k === I18N.lang ? 'on' : ''}">${v.langName}</button>`).join('');
     const curs = S.currencies.map(c => `<option value="${c.code}" ${c.code === currency().code ? 'selected' : ''}>${esc(c[I18N.lang] || c.ar)}</option>`).join('');

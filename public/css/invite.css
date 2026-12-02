@@ -97,3 +97,4 @@ form.rsvp textarea{min-height:80px}
 @keyframes fall{to{transform:translateY(110svh) rotate(300deg)}}
 .tap-hint.up{bottom:calc(4% + 24px)}
 @media (prefers-reduced-motion:reduce){.flowers{display:none}}
+.music-btn.up{bottom:96px}

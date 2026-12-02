@@ -12,7 +12,7 @@
     if (type === 'textarea') return `<div class="field"><label>${t(label)}</label><textarea data-k="${k}" ${extra || ''}>${esc(v)}</textarea></div>`;
     return `<div class="field"><label>${t(label)}</label><input data-k="${k}" type="${type || 'text'}" value="${esc(v)}" ${extra || ''}></div>`;
   };
-  const vip = () => ['vip', 'trial'].includes(inv.pkg);
+  const vip = () => SITE.freeMode || ['vip', 'trial'].includes(inv.pkg);
 
   function panel() {
     switch (tab) {
@@ -82,9 +82,9 @@
 
   function shareMsg(url) {
     const nm = inv.n2 ? `${inv.n1} & ${inv.n2}` : inv.n1;
-    if ((inv.lang || I18N.lang) === 'en') return `${inv.title} · ${nm}\nWith love and joy 🤍 we'd be delighted to have you celebrate with us. All the details are in the link — please confirm your attendance ✨\n${url}`;
-    if ((inv.lang || I18N.lang) === 'ku') return `${inv.title} · ${nm}\nبە خۆشەویستییەوە 🤍 بانگهێشتتان دەکەین. هەموو وردەکارییەکان لە لینکەکەدان، تکایە ئامادەبوونتان دڵنیا بکەنەوە ✨\n${url}`;
-    return `${inv.title} ${nm}\nبكل حب وفرح 🤍 يسعدنا تدعوكم تشاركونا أحلى لحظاتنا. كل التفاصيل داخل الرابط، ونرجو تأكيد الحضور ✨\n${url}`;
+    if ((inv.lang || I18N.lang) === 'en') return `${inv.title} · ${nm}\nOur celebration isn't complete without you 🌸 Open the link for the time and place, and let us know if you're coming ✨\n${url}`;
+    if ((inv.lang || I18N.lang) === 'ku') return `${inv.title} · ${nm}\nخۆشییەکەمان بێ ئێوە تەواو نابێت 🌸 لینکەکە بکەنەوە، کات و شوێن دەبینن، و پێمان بڵێن دێن یان نا ✨\n${url}`;
+    return `${inv.title} ${nm}\nفرحتنا ما تكمل بدونكم 🌸 افتحوا الرابط تلگون الموعد والمكان، وردّوا علينا إذا جايين ✨\n${url}`;
   }
 
   function render() {
@@ -94,7 +94,7 @@
         <div>
           <h1 id="eTitle" style="font-size:34px;margin-top:10px">${t('e_title')} — ${esc(inv.n1)}${inv.n2 ? ' & ' + esc(inv.n2) : ''}</h1>
           <p class="note" style="text-align:start;margin-bottom:12px">🔐 ${t('e_secret')}</p>
-          ${!inv.paid ? `<div class="banner" style="margin-bottom:12px"><span>⏳ ${t('e_unpaid')}</span><a class="btn sm" href="pay.html?id=${id}&key=${key}&pkg=${inv.pkg === 'trial' ? 'full' : inv.pkg}">${t('e_activate')}</a></div>` : ''}
+          ${!inv.paid && !SITE.freeMode ? `<div class="banner" style="margin-bottom:12px"><span>⏳ ${t('e_unpaid')}</span><a class="btn sm" href="pay.html?id=${id}&key=${key}&pkg=${inv.pkg === 'trial' ? 'full' : inv.pkg}">${t('e_activate')}</a></div>` : ''}
           <div class="linkbox" style="margin-bottom:12px"><code>${esc(U.inviteUrl(id))}</code><a class="btn sm ghost" target="_blank" href="${esc(U.inviteUrl(id))}">${t('e_view')}</a><button class="btn sm" data-copy="${esc(U.inviteUrl(id))}">${t('e_copy')}</button></div>
           <div class="etabs" role="tablist">${tabs.map(x => `<button role="tab" aria-selected="${x === tab}" data-tab="${x}">${t('e_tab_' + x)}</button>`).join('')}</div>
           <form class="form-card epanel on" id="form" onsubmit="return false">${panel()}</form>

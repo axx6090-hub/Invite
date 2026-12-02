@@ -12,23 +12,23 @@
   const DEMO = tid => {
     const tpx = T.byId(tid);
     const d = new Date(Date.now() + 23 * 864e5);
-    const wed = !['birthday', 'party', 'baby'].includes(tpx.occ);
+    const wed = !['birthday', 'party', 'baby', 'grad'].includes(tpx.occ);
     return {
       id: 'demo', template: tid, occasion: tpx.occ, pkg: 'vip', paid: true, lang: I18N.lang,
-      title: { wedding: 'دعوة زفاف', henna: 'ليلة الحنّة', engagement: 'حفل خطوبة', birthday: 'عيد ميلاد سعيد', baby: 'أهلاً بالمولود', party: 'حفل تخرّج' }[tpx.occ] || 'دعوة',
-      n1: tpx.occ === 'birthday' ? 'لانا' : tpx.occ === 'baby' ? 'يوسف' : tpx.occ === 'party' ? 'حيدر' : 'علي', n2: wed ? 'نور' : '',
-      date: d.toISOString().slice(0, 10), time: '19:00', timeText: 'الساعة السابعة مساءً',
+      title: { wedding: 'فرحة العمر', henna: 'حنّة العروس', katb: 'ملچتنا', engagement: 'خطوبتنا', birthday: 'كبرنا سنة 🎂', baby: 'وصل الغالي', grad: 'تخرّجنا 🎓', party: 'سهرة حلوة' }[tpx.occ] || 'دعوة',
+      n1: tpx.occ === 'birthday' ? 'لانا' : tpx.occ === 'baby' ? 'يوسف' : tpx.occ === 'grad' ? 'حيدر' : 'علي', n2: wed ? 'نور' : '',
+      date: d.toISOString().slice(0, 10), time: '19:00', timeText: 'نبدي سبعة المسا',
       verse: wed ? 'وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً' : '',
-      intro: 'بقلوب ملؤها الفرح، يسعدنا أن ندعوكم لمشاركتنا أجمل لحظات العمر. حضوركم يكمّل فرحتنا ويزيدها بهجة.',
-      tagline: 'انفتح باب فرحنا… وأنتم أول المدعوّين',
-      p1Label: wed ? 'أهل العريس' : '', p1: wed ? 'السيد حسن جاسم والسيدة سعاد' : '',
-      p2Label: wed ? 'أهل العروس' : '', p2: wed ? 'السيد كاظم علي والسيدة هناء' : '',
-      venue: 'قاعة الأفراح الكبرى', address: 'بغداد — الكرادة', maps: 'https://www.google.com/maps/search/?api=1&query=Baghdad',
-      notesTitle: 'تنويه', notes: 'نرجو الحضور قبل الموعد بنصف ساعة\nالدعوة تشمل حاملها والعائلة الكريمة',
-      contactName: 'أبو علي', contactPhone: '', closing: 'حضوركم أجمل هدية', families: 'عائلة جاسم & عائلة علي', hashtag: wed ? '#علي_ونور' : '',
-      program: [{ time: '19:00', label: 'استقبال الضيوف' }, { time: '19:30', label: 'الزفّة' }, { time: '21:00', label: 'العشاء' }, { time: '22:00', label: 'السهرة' }],
-      music: '', gallery: '', photos: [],
-      wishes: [{ id: 'a', name: 'أم علي', text: 'ألف مبروك 🤍 فرحتكم فرحتنا' }, { id: 'b', name: 'سارة', text: 'دعوة بغاية الذوق، عقبال ما نفرح بيكم' }, { id: 'c', name: 'مصطفى', text: 'الله يتمم عليكم بخير' }]
+      intro: 'من زمان ننتظر هاليوم، وما نريده يعدّي بدونكم. تعالوا نفرح سوا ونسوّي ذكرى نحچي بيها سنين.',
+      tagline: 'لمّتنا تحلى بيكم… تعالوا شاركونا',
+      p1Label: wed ? 'أهل العريس' : '', p1: wed ? 'الحاج حسن جاسم وحرمه' : '',
+      p2Label: wed ? 'أهل العروس' : '', p2: wed ? 'الأستاذ كاظم علي وحرمه' : '',
+      venue: 'قاعة الياقوت', address: 'بغداد — الكرادة', maps: 'https://www.google.com/maps/search/?api=1&query=Baghdad',
+      notesTitle: 'انتبهوا', notes: 'نتمنّى توصلون قبل الزفّة بشوية\nالموقف من الباب الخلفي للقاعة',
+      contactName: 'أبو علي', contactPhone: '9647700000000', closing: 'وجودكم ويانا هو الهدية', families: 'بيت جاسم & بيت علي', hashtag: wed ? '#علي_ونور' : '',
+      program: [{ time: '19:00', label: 'وصول الأحباب' }, { time: '19:30', label: 'دخلة العرسان' }, { time: '21:00', label: 'العشا' }, { time: '22:00', label: 'رقص وفرح' }],
+      music: 'synth', gallery: '', photos: [],
+      wishes: [{ id: 'a', name: 'أم علي', text: 'مبارك يا حلوين 🤍 ربي يسعدكم' }, { id: 'b', name: 'رغد', text: 'الدعوة تجنن، الله يتمم فرحتكم' }, { id: 'c', name: 'حسين', text: 'بالرفاه والبنين' }]
     };
   };
 
@@ -44,6 +44,7 @@
   }
 
   const has = feat => {
+    if (S.freeMode) return true;
     const p = inv.pkg || 'trial';
     if (p === 'trial' || p === 'vip') return true;
     if (p === 'full') return !['private', 'qr'].includes(feat);
@@ -93,7 +94,7 @@
         ${tp.scene === 'door' && !tp.cover ? '<div class="knocks"><i></i><i></i><i></i></div>' : ''}<div class="tap-hint${tp.scene === 'door' && !tp.cover ? ' up' : ''}">${hint}</div>
       </div>
       ${guest && has('private') ? `<div class="private">${t('i_private')}<b>${esc(guest)}</b></div>` : ''}
-      ${!inv.paid && !demoId ? `<div class="private" style="background:#2a2140">${t('i_unpaid')}</div>` : ''}
+      ${!inv.paid && !demoId && !S.freeMode ? `<div class="private" style="background:#2a2140">${t('i_unpaid')}</div>` : ''}
       <main>
         <section class="ihero">
           <div class="ihero-bg" aria-hidden="true">${T.sceneHTML(tp, { open: true })}</div>
@@ -102,7 +103,7 @@
           <h1 class="names">${esc(inv.n1)}${inv.n2 ? `<span class="amp">&</span>${esc(inv.n2)}` : ''}</h1>
           <p class="date">${esc(dateTxt)}</p><p style="margin:0">${esc(inv.timeText || '')}</p>
           ${inv.tagline ? `<p class="tagline">${esc(inv.tagline)}</p>` : ''}
-          <div class="scroll-hint">❧ ${t('i_scroll')} ❧<br>↓</div>
+          <div class="scroll-hint">✦ ${t('i_scroll')} ✦<br>↓</div>
         </section>
 
         ${inv.verse ? `<section class="blk verse reveal">${I18N.lang !== 'en' ? '<p class="bism">بسم الله الرحمن الرحيم</p>' : ''}<div class="orn">✿</div><p>${esc(inv.verse)}</p></section>` : ''}
@@ -115,7 +116,7 @@
 
         ${inv.date ? `<section class="blk reveal"><h2>${t('i_countdown')}</h2><div class="cd" id="cd"></div></section>` : ''}
 
-        ${prog.length ? `<section class="card reveal"><h2>❧ ${t('i_program')} ❧</h2><div class="timeline">${prog.map(x => `<div><b>${esc(fmtTime(x.time))}</b>${esc(x.label)}</div>`).join('')}</div></section>` : ''}
+        ${prog.length ? `<section class="card reveal"><h2>✦ ${t('i_program')} ✦</h2><div class="timeline">${prog.map(x => `<div><b>${esc(fmtTime(x.time))}</b>${esc(x.label)}</div>`).join('')}</div></section>` : ''}
 
         ${inv.venue ? `<section class="card reveal"><h2>${t('i_venue')}</h2><p style="font-size:22px;margin:0">${esc(inv.venue)}</p><p style="margin:0 0 14px;opacity:.8">${esc(inv.address || '')}</p>
           ${inv.maps ? `<a class="ibtn" href="${esc(inv.maps)}" target="_blank" rel="noopener">📍 ${t('i_map')}</a>` : ''}</section>` : ''}
@@ -132,13 +133,13 @@
 
         ${has('rsvp') ? rsvpHTML() : ''}
 
-        ${has('wishes') && wishes.length ? `<section class="card reveal"><h2>${t('i_wishes')} ✿</h2><div class="wishes">${wishes.slice(-30).reverse().map(w => `<div><span class="av">${esc((w.name || '?')[0])}</span><span><b>${esc(w.name)}</b>${esc(w.text)}</span></div>`).join('')}</div></section>` : ''}
+        ${has('wishes') && wishes.length ? `<section class="card reveal"><h2>${t('i_wishes')} 💌</h2><div class="wishes">${wishes.slice(-30).reverse().map(w => `<div><span class="av">${esc((w.name || '?')[0])}</span><span><b>${esc(w.name)}</b>${esc(w.text)}</span></div>`).join('')}</div></section>` : ''}
 
         ${has('gallery') && !demoId ? `<section class="blk reveal"><label class="ibtn alt">📸 ${t('i_upload')}<input type="file" accept="image/*" id="upl" hidden></label></section>` : ''}
       </main>
       <footer class="ifoot">${t('i_made')} <a href="index.html"><b>${esc(S.brand.name)}</b></a><br>
         <a class="ibtn" href="order.html?tpl=${tp.id}">${t('i_make')}</a><br>${t('i_kinds')}</footer>
-      ${has('music') && inv.music ? `<button class="music-btn off" id="musicBtn" aria-label="music">🎵</button><div id="player" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;bottom:0"></div>` : ''}
+      ${has('music') && inv.music ? `<button class="music-btn off${demoId ? ' up' : ''}" id="musicBtn" aria-label="${t('i_music')}">🎵</button><div id="player" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;bottom:0"></div>` : ''}
       ${demoId ? `<div class="demo-bar" id="demoBar"><div>${t('i_demo_bar')} «${esc(L(tp.name))}»؟<small>${t('i_demo_sub')} · ${t('i_demo_only')}</small></div>
         <a href="order.html?tpl=${tp.id}&occ=${tp.occ}">${t('i_order_it')}</a>${S.brand.whatsapp ? `<a class="wa" href="https://wa.me/${S.brand.whatsapp}?text=${encodeURIComponent('مرحباً، عجبني قالب «' + L(tp.name) + '» وأريد أطلب دعوة')}" target="_blank" rel="noopener">💬</a>` : ''}
         <button onclick="this.parentNode.remove()" aria-label="×">×</button></div>` : ''}
@@ -151,7 +152,7 @@
     const loc = I18N.lang === 'en' ? 'en-GB' : 'ar-IQ';
     const month = d.toLocaleDateString(loc, { month: 'long', year: 'numeric' });
     const wd = d.toLocaleDateString(loc, { weekday: 'long' });
-    return `<section class="std reveal"><p style="margin:0 0 8px">${t('i_save')} ✿</p><div>${esc(month)}</div><div style="font-size:18px">${esc(wd)}</div>
+    return `<section class="std reveal"><p style="margin:0 0 8px">${t('i_save')} 🗓️</p><div>${esc(month)}</div><div style="font-size:18px">${esc(wd)}</div>
       <div class="big">${d.getDate()}</div><div>${esc(inv.timeText || '')}</div>
       <p style="font-size:14px;margin:14px 0 0">📲 ${t('i_add_cal')}</p>
       <div class="acts"><a class="ibtn" href="${gcal()}" target="_blank" rel="noopener">${t('i_gcal')}</a><a class="ibtn" href="#" id="ics">${t('i_ical')}</a></div></section>`;
@@ -224,7 +225,7 @@
 
     const icsBtn = document.getElementById('ics'); if (icsBtn) icsBtn.onclick = e => { e.preventDefault(); ics(); };
 
-    // تأكيد الحضور
+    // ردود الضيوف
     const f = document.getElementById('rsvpForm');
     if (f) {
       let status = 'yes', comp = 0;
@@ -262,6 +263,7 @@
   function startMusic() {
     if (!has('music') || !inv.music) return;
     const mb = document.getElementById('musicBtn');
+    if (inv.music === 'synth') { synthStart(); playing = true; mb && mb.classList.remove('off'); return; }
     const vid = ytId(inv.music);
     if (vid) {
       const box = document.getElementById('player');
@@ -273,9 +275,27 @@
     playing = true; mb && mb.classList.remove('off');
   }
   function stopMusic() {
-    if (yt) yt.innerHTML = ''; if (audio) audio.pause();
+    if (yt) yt.innerHTML = ''; if (audio) audio.pause(); synthStop();
     playing = false; const mb = document.getElementById('musicBtn'); mb && mb.classList.add('off');
   }
+
+  // لحن تجريبي بسيط نولّده بالمتصفح (مو ملف من أحد) — يشتغل بس بالعرض التجريبي
+  let ac = null, synthT = null;
+  function synthStart() {
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume();
+      const notes = [392, 440, 494, 523, 494, 440, 392, 330, 349, 392, 440, 392, 349, 330, 294, 330];
+      let i = 0;
+      const step = () => {
+        const o = ac.createOscillator(), g = ac.createGain(), n = ac.currentTime;
+        o.type = 'triangle'; o.frequency.value = notes[i++ % notes.length];
+        g.gain.setValueAtTime(0, n); g.gain.linearRampToValueAtTime(.12, n + .04); g.gain.exponentialRampToValueAtTime(.001, n + .55);
+        o.connect(g).connect(ac.destination); o.start(n); o.stop(n + .6);
+      };
+      step(); synthT = setInterval(step, 420);
+    } catch (e) {}
+  }
+  function synthStop() { clearInterval(synthT); synthT = null; }
 
   function shrink(file, max) {
     return new Promise(res => {

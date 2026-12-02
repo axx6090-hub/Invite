@@ -63,7 +63,7 @@ async function api(req, res, parts) {
   if (parts.length === 1 && m === 'POST') {
     const b = clean(await readBody(req, 200e3));
     const id = rid(7), key = rid(20);
-    db.invites[id] = { ...b, id, key, createdAt: Date.now(), paid: false, rsvps: [], wishes: [], photos: [] };
+    db.invites[id] = { ...b, id, key, createdAt: Date.now(), paid: process.env.FREE_MODE === '1', rsvps: [], wishes: [], photos: [] };
     persist();
     return send(res, 201, { id, key });
   }

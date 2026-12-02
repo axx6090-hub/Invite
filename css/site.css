@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Rakkas&family=Readex+Pro:wght@300;400;500;600;700&family=Aref+Ruqaa:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Rakkas&family=Lalezar&family=Readex+Pro:wght@300;400;500;600;700&family=Aref+Ruqaa:wght@400;700&display=swap');
 
 :root{
   --bg:#fdf7f0; --card:#fff; --ink:#2a2140; --muted:#6e6680; --line:#eee3d6;
@@ -61,7 +61,7 @@ html[dir=ltr] .sel{padding:8px 12px 8px 30px}
 
 /* ---------- الهيرو ---------- */
 .hero{text-align:center;padding:46px 0 26px;position:relative;overflow:hidden}
-.hero h1{font-size:clamp(38px,7vw,72px);margin:22px auto 14px;max-width:900px}
+.hero h1{font-family:'Lalezar',var(--display);font-size:clamp(42px,8vw,78px);line-height:1.15;margin:22px auto 14px;max-width:900px;text-shadow:0 2px 0 rgba(0,0,0,.04)}
 .hero h1 span{display:block}
 .hero p{max-width:640px;margin:0 auto 28px;color:var(--muted);font-size:clamp(16px,2.2vw,19px)}
 .hero .dots i{position:absolute;border-radius:50%}
@@ -346,3 +346,8 @@ html[dir=rtl] .plan .price{text-align:right}
 .tg-tap{grid-column:1/-1;text-align:center;font-size:12px;color:var(--muted)}
 .tcard.tg h3{margin:12px 2px 2px;font-size:20px;font-weight:700}
 .tg-buy{display:block;text-align:center;margin-top:8px;font-size:13px;color:var(--muted);text-decoration:underline}
+.chk{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px;cursor:pointer}.chk input{width:18px;height:18px;accent-color:var(--pink)}
+.hdr-g .hdr-tools{gap:14px}.hl-links{display:flex;align-items:center;gap:6px;font-size:14px}.hl{background:none;border:0;color:inherit;font:inherit;cursor:pointer;opacity:.8;padding:4px}.hl:hover{opacity:1;text-decoration:underline}.hl-dot{opacity:.5}
+.tg-draw{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px;border:2px dashed var(--pink);border-radius:26px;padding:28px 18px;background:#fff}
+.tg-draw .ic{font-size:46px}.tg-draw h3{margin:0}.tg-draw p{margin:0;opacity:.8}
+.price s.was{font-size:.5em;opacity:.55;margin-inline-end:6px;font-weight:400}

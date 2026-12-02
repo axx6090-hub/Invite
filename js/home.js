@@ -42,8 +42,8 @@
 
     // محادثة واتساب
     document.getElementById('chatNames').textContent = L(SAMPLE);
-    document.getElementById('chatTitle').textContent = (I18N.lang === 'en' ? 'Wedding invitation · ' : I18N.lang === 'ku' ? 'بانگهێشتی ئاهەنگ · ' : 'دعوة زفاف ') + L(SAMPLE);
-    document.getElementById('chatDate').textContent = I18N.lang === 'en' ? 'Friday · Grand Hall' : I18N.lang === 'ku' ? 'هەینی · هۆڵی گەورە' : 'يوم الجمعة • قاعة الأفراح';
+    document.getElementById('chatTitle').textContent = (I18N.lang === 'en' ? 'Wedding · ' : I18N.lang === 'ku' ? 'بانگهێشتی ئاهەنگ · ' : 'عرس ') + L(SAMPLE);
+    document.getElementById('chatDate').textContent = I18N.lang === 'en' ? 'Thursday · Yaqout Hall' : I18N.lang === 'ku' ? 'پێنجشەممە · هۆڵی یاقووت' : 'الخميس • قاعة الياقوت';
     document.getElementById('chatDomain').textContent = S.brand.domain;
     document.getElementById('chatThumb').innerHTML = T.sceneHTML(T.byId('rose-door'), { names: L(SAMPLE) });
 
@@ -56,11 +56,12 @@
     document.getElementById('plans').innerHTML = ['basic', 'full', 'vip'].map(k => `
       <div class="plan ${P[k].popular ? 'pop' : ''}">${P[k].popular ? `<span class="tagp">${t('popular')}</span>` : ''}
         <div class="plan-head"><div class="em">${P[k].icon}</div><h3>${t('pkg_' + k)}</h3><p class="d">${t('pkg_' + k + '_d')}</p>
-        <div class="price">${U.price(P[k].price)}</div></div>
+        <div class="price">${S.freeMode ? `<s class="was">$${P[k].price}</s> ` : ''}${U.price(P[k].price)}</div></div>
         <div class="plan-body"><ul>${lists[k].map(x => `<li>${U.ico('check', 'ico ck')}<span>${t(x)}</span></li>`).join('')}</ul>
         <a class="btn ${P[k].popular ? '' : 'ghost'}" href="order.html?buy=1&pkg=${k}">${t('start_pkg')}</a></div></div>`).join('');
 
-    document.getElementById('stickyBtn').textContent = t('sticky') + ' ' + U.price(P.basic.price);
+    document.getElementById('stickyBtn').textContent = S.freeMode ? t('sticky_free') : t('sticky') + ' ' + U.price(P.basic.price);
+    if (S.freeMode) { const hb = document.querySelector('[data-i="hero_badge"]'); if (hb) hb.textContent = t('free_badge'); }
     const wa = document.getElementById('stickyWa');
     if (S.brand.whatsapp) wa.href = 'https://wa.me/' + S.brand.whatsapp; else wa.remove();
   }
@@ -79,24 +80,24 @@
     switch (cur) {
       case 'rsvp':
         body = `<div class="box"><div style="display:flex;justify-content:space-between;font-size:13px;opacity:.8"><span>${t('demo_now')}</span><span>${t('demo_updated')}</span></div>
-          <div class="rsvp-demo" style="margin-top:10px"><div class="ring"><div><strong>124</strong><small>${t('demo_coming')}</small></div></div>
-          <div class="legend"><div><i style="background:var(--mint)"></i>124 ${t('demo_yes')}</div><div><i style="background:var(--sun)"></i>18 ${t('demo_wait')}</div><div><i style="background:var(--pink)"></i>9 ${t('demo_no')}</div></div></div>
-          <div class="glist"><div><span class="av">س</span>سارة أحمد<em>+1</em></div><div><span class="av">م</span>مصطفى علي<em>+2</em></div><div><span class="av">ز</span>زهراء حسن<em>+1</em></div></div></div>`; break;
+          <div class="rsvp-demo" style="margin-top:10px"><div class="ring"><div><strong>87</strong><small>${t('demo_coming')}</small></div></div>
+          <div class="legend"><div><i style="background:var(--mint)"></i>87 ${t('demo_yes')}</div><div><i style="background:var(--sun)"></i>23 ${t('demo_wait')}</div><div><i style="background:var(--pink)"></i>6 ${t('demo_no')}</div></div></div>
+          <div class="glist"><div><span class="av">ر</span>رغد كريم<em>+2</em></div><div><span class="av">ح</span>حسين عباس<em>+3</em></div><div><span class="av">د</span>دعاء ياسر<em>+1</em></div></div></div>`; break;
       case 'private':
-        body = `<div class="box" style="text-align:center"><small style="opacity:.75">${t('i_private')}</small><div style="font-family:'Aref Ruqaa';font-size:30px">السيد أحمد وعائلته</div><div style="opacity:.8;font-size:13px;direction:ltr">${esc(S.brand.domain)}/i/…?g=ahmad</div></div>`; break;
+        body = `<div class="box" style="text-align:center"><small style="opacity:.75">${t('i_private')}</small><div style="font-family:'Aref Ruqaa';font-size:30px">الأستاذ أحمد وأهل بيته</div><div style="opacity:.8;font-size:13px;direction:ltr">${esc(S.brand.domain)}/i/…?g=ahmad</div></div>`; break;
       case 'music':
         body = `<div class="box" style="display:flex;gap:12px;align-items:center"><div style="width:54px;height:54px;border-radius:14px;background:var(--pink);display:grid;place-items:center;color:#fff">${U.ico('music')}</div><div style="flex:1"><b>♫ ♫ ♫</b><div style="height:6px;background:rgba(255,255,255,.15);border-radius:4px;margin-top:8px"><div style="width:38%;height:100%;background:var(--sun);border-radius:4px"></div></div></div><span>0:42</span></div>`; break;
       case 'album':
         body = `<div class="box" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">${['#f7b2c4', '#a8e6d6', '#ffd58a', '#c7bfff', '#ffb38a', '#9fd3ff'].map(c => `<div style="aspect-ratio:1;border-radius:10px;background:${c}"></div>`).join('')}</div>`; break;
       case 'edit':
-        body = `<div class="box"><div style="display:grid;gap:8px"><div style="background:rgba(255,255,255,.1);border-radius:10px;padding:8px">${t('f_n1')}: <b>علي</b></div><div style="background:rgba(255,255,255,.1);border-radius:10px;padding:8px">${t('f_venue')}: <b>قاعة الأفراح</b></div><div class="swatches">${['#ff4f81', '#7a1428', '#1f5a46', '#c9a04f', '#2a2140'].map(c => `<span style="width:28px;height:28px;border-radius:50%;background:${c};display:inline-block;border:2px solid #fff"></span>`).join('')}</div></div></div>`; break;
+        body = `<div class="box"><div style="display:grid;gap:8px"><div style="background:rgba(255,255,255,.1);border-radius:10px;padding:8px">${t('f_n1')}: <b>علي</b></div><div style="background:rgba(255,255,255,.1);border-radius:10px;padding:8px">${t('f_venue')}: <b>قاعة الياقوت</b></div><div class="swatches">${['#ff4f81', '#7a1428', '#1f5a46', '#c9a04f', '#2a2140'].map(c => `<span style="width:28px;height:28px;border-radius:50%;background:${c};display:inline-block;border:2px solid #fff"></span>`).join('')}</div></div></div>`; break;
       case 'font':
         U.loadFonts(S.fonts);
         body = `<div class="box" style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${S.fonts.slice(0, 6).map(f => `<div style="font-family:'${f}';font-size:24px;background:rgba(255,255,255,.08);border-radius:10px;padding:6px;text-align:center">${nm}</div>`).join('')}</div>`; break;
       case 'qr':
         body = `<div class="box" style="display:flex;gap:16px;align-items:center"><div style="width:110px;height:110px;background:#fff;border-radius:12px;display:grid;grid-template-columns:repeat(7,1fr);padding:8px;gap:2px">${Array.from({ length: 49 }, (_, i) => `<i style="background:${(i * 7 + i % 3) % 3 ? '#2a2140' : '#fff'}"></i>`).join('')}</div><div><b>${nm}</b><br><small style="opacity:.75">🎟️ #A-0142</small></div></div>`; break;
       case 'wish':
-        body = `<div class="box glist" style="margin:0"><div><span class="av">أ</span>ألف مبروك، فرحتكم فرحتنا 🤍</div><div><span class="av">ر</span>الله يتمم عليكم بخير</div><div><span class="av">ح</span>عقبال الذرية الصالحة</div></div>`; break;
+        body = `<div class="box glist" style="margin:0"><div><span class="av">م</span>مبارك يا حلوين، ربي يسعدكم 🤍</div><div><span class="av">ر</span>الدعوة تجنن، الله يتمم فرحتكم</div><div><span class="av">ح</span>بالرفاه والبنين</div></div>`; break;
     }
     document.getElementById('featPanel').innerHTML = `<div class="ph"><span class="ph-ic">${U.ico(ic)}</span><div><small>${t('ft_selected')}</small><strong>${t('f_' + cur)}</strong></div></div>${body}
       <div class="note">${U.ico('bulb')}<span>${t('demo_' + cur + '_note')}</span></div>`;

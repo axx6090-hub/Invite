@@ -14,7 +14,7 @@
   function render() {
     document.getElementById('tabTry').setAttribute('aria-selected', !st.buy);
     document.getElementById('tabBuy').setAttribute('aria-selected', st.buy);
-    document.getElementById('buyFrom').textContent = t('o_buy_s') + ' ' + U.price(S.packages.basic.price);
+    document.getElementById('buyFrom').textContent = S.freeMode ? t('free') : t('o_buy_s') + ' ' + U.price(S.packages.basic.price);
     document.getElementById('oh1').textContent = t(st.buy ? 'o_h1_buy' : 'o_h1_try');
     document.getElementById('op').textContent = t(st.buy ? 'o_p_buy' : 'o_p_try');
     document.getElementById('trySteps').hidden = st.buy;
@@ -23,8 +23,8 @@
     document.getElementById('changeLater').hidden = !st.buy;
     document.getElementById('stillBtn').hidden = !st.buy;
     const bb = document.getElementById('buyBar'); bb.hidden = !st.buy; bb.style.display = st.buy ? 'flex' : 'none';
-    document.getElementById('go').textContent = t(st.buy ? 'o_create_buy' : 'o_create_free');
-    document.getElementById('goNote').textContent = t(st.buy ? 'o_buy_note' : 'o_free_note');
+    document.getElementById('go').textContent = t(st.buy && !S.freeMode ? 'o_create_buy' : 'o_create_free');
+    document.getElementById('goNote').textContent = S.freeMode ? t('free_note') : t(st.buy ? 'o_buy_note' : 'o_free_note');
     document.getElementById('buyPkg').textContent = S.packages[st.pkg].icon + ' ' + t('pkg_' + st.pkg);
     document.getElementById('buyPrice').textContent = U.price(S.packages[st.pkg].price);
 
@@ -56,30 +56,31 @@
     const date = d.toISOString().slice(0, 10);
     const ar = I18N.lang;
     const W = {
-      wedding:    { title: { ar: 'دعوة زفاف', ku: 'بانگهێشتی ئاهەنگی هاوسەرگیری', en: 'Wedding Invitation' }, n1: { ar: 'العريس', ku: 'زاوا', en: 'Groom' }, n2: { ar: 'العروس', ku: 'بووک', en: 'Bride' } },
-      henna:      { title: { ar: 'ليلة الحنّة', ku: 'شەوی خەنە', en: 'Henna Night' }, n1: { ar: 'العروس', ku: 'بووک', en: 'Bride' }, n2: { ar: '', ku: '', en: '' } },
-      katb:       { title: { ar: 'عقد قِران', ku: 'مارەبڕین', en: 'Nikah' }, n1: { ar: 'العريس', ku: 'زاوا', en: 'Groom' }, n2: { ar: 'العروس', ku: 'بووک', en: 'Bride' } },
-      engagement: { title: { ar: 'حفل خطوبة', ku: 'ئاهەنگی دەستگیرانی', en: 'Engagement Party' }, n1: { ar: 'الخطيب', ku: 'دەستگیران', en: 'Fiancé' }, n2: { ar: 'الخطيبة', ku: 'دەستگیران', en: 'Fiancée' } },
-      birthday:   { title: { ar: 'عيد ميلاد', ku: 'ڕۆژی لەدایکبوون', en: 'Birthday Party' }, n1: { ar: owner, ku: owner, en: owner }, n2: { ar: '', ku: '', en: '' } },
-      baby:       { title: { ar: 'استقبال مولود', ku: 'پێشوازی منداڵ', en: 'Welcome Baby' }, n1: { ar: 'اسم المولود', ku: 'ناوی منداڵ', en: 'Baby name' }, n2: { ar: '', ku: '', en: '' } },
+      wedding:    { title: { ar: 'فرحة العمر', ku: 'بانگهێشتی ئاهەنگی هاوسەرگیری', en: 'Wedding Invitation' }, n1: { ar: 'العريس', ku: 'زاوا', en: 'Groom' }, n2: { ar: 'العروس', ku: 'بووک', en: 'Bride' } },
+      henna:      { title: { ar: 'حنّة العروس', ku: 'شەوی خەنە', en: 'Henna Night' }, n1: { ar: 'العروس', ku: 'بووک', en: 'Bride' }, n2: { ar: '', ku: '', en: '' } },
+      katb:       { title: { ar: 'ملچتنا', ku: 'مارەبڕین', en: 'Nikah' }, n1: { ar: 'العريس', ku: 'زاوا', en: 'Groom' }, n2: { ar: 'العروس', ku: 'بووک', en: 'Bride' } },
+      engagement: { title: { ar: 'خطوبتنا', ku: 'ئاهەنگی دەستگیرانی', en: 'Engagement Party' }, n1: { ar: 'الخطيب', ku: 'دەستگیران', en: 'Fiancé' }, n2: { ar: 'الخطيبة', ku: 'دەستگیران', en: 'Fiancée' } },
+      birthday:   { title: { ar: 'كبرنا سنة 🎂', ku: 'ڕۆژی لەدایکبوون', en: 'Birthday Party' }, n1: { ar: owner, ku: owner, en: owner }, n2: { ar: '', ku: '', en: '' } },
+      baby:       { title: { ar: 'وصل الغالي', ku: 'پێشوازی منداڵ', en: 'Welcome Baby' }, n1: { ar: 'اسم المولود', ku: 'ناوی منداڵ', en: 'Baby name' }, n2: { ar: '', ku: '', en: '' } },
+      grad:       { title: { ar: 'تخرّجنا 🎓', ku: 'دەرچووین 🎓', en: 'We graduated 🎓' }, n1: { ar: owner, ku: owner, en: owner }, n2: { ar: '', ku: '', en: '' } },
       party:      { title: { ar: 'دعوة حفلة', ku: 'بانگهێشتی ئاهەنگ', en: 'Party Invitation' }, n1: { ar: owner, ku: owner, en: owner }, n2: { ar: '', ku: '', en: '' } }
     }[occ] || {};
     const pick = o => (o && (o[ar] || o.ar)) || '';
     const wed = ['wedding', 'katb', 'engagement'].includes(occ);
     return {
       title: pick(W.title), n1: pick(W.n1), n2: pick(W.n2), date, time: '19:00',
-      timeText: ar === 'en' ? '7:00 PM' : ar === 'ku' ? 'کاتژمێر ٧ی ئێوارە' : 'الساعة السابعة مساءً',
+      timeText: ar === 'en' ? '7:00 PM' : ar === 'ku' ? 'کاتژمێر ٧ی ئێوارە' : 'نبدي سبعة المسا',
       verse: wed && ar !== 'en' ? 'وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً' : '',
-      intro: ar === 'en' ? 'With hearts full of joy, we invite you to share the happiest moments of our lives. Your presence will make our celebration complete.'
+      intro: ar === 'en' ? 'We\'ve waited a long time for this day and we don\'t want it to pass without you. Come celebrate with us and make a memory we\'ll talk about for years.'
         : ar === 'ku' ? 'بە دڵێکی پڕ لە خۆشی بانگهێشتتان دەکەین بۆ بەشداریکردن لە خۆشترین ساتەکانی ژیانمان. ئامادەبوونتان خۆشییەکەمان تەواو دەکات.'
-        : 'بقلوب ملؤها الفرح، يسعدنا أن ندعوكم لمشاركتنا أجمل لحظات العمر. حضوركم يكمّل فرحتنا ويزيدها بهجة.',
+        : 'من زمان ننتظر هاليوم، وما نريده يعدّي بدونكم. تعالوا نفرح سوا ونسوّي ذكرى نحچي بيها سنين.',
       p1Label: wed ? (ar === 'en' ? "Groom's parents" : ar === 'ku' ? 'دایک و باوکی زاوا' : 'أهل العريس') : '', p1: '',
       p2Label: wed ? (ar === 'en' ? "Bride's parents" : ar === 'ku' ? 'دایک و باوکی بووک' : 'أهل العروس') : '', p2: '',
       venue: '', address: '', maps: '', notesTitle: '', notes: '', contactName: owner, contactPhone: '',
-      closing: ar === 'en' ? 'Your presence is our greatest gift' : ar === 'ku' ? 'ئامادەبوونتان گەورەترین دیارییە' : 'حضوركم أجمل هدية',
+      closing: ar === 'en' ? 'Having you there is the gift' : ar === 'ku' ? 'ئامادەبوونتان گەورەترین دیارییە' : 'وجودكم ويانا هو الهدية',
       families: '', hashtag: '',
-      program: [{ time: '19:00', label: ar === 'en' ? 'Guests arrive' : ar === 'ku' ? 'پێشوازی میوانان' : 'استقبال الضيوف' },
-                { time: '21:00', label: ar === 'en' ? 'Dinner' : ar === 'ku' ? 'نانی ئێوارە' : 'العشاء' }],
+      program: [{ time: '19:00', label: ar === 'en' ? 'Loved ones arrive' : ar === 'ku' ? 'پێشوازی میوانان' : 'وصول الأحباب' },
+                { time: '21:00', label: ar === 'en' ? 'Dinner' : ar === 'ku' ? 'نانی ئێوارە' : 'العشا' }],
       music: '', musicStart: 0, gallery: '', fontNames: '', fontBody: '', accent: '', paper: '', ink: '', lang: ar
     };
   }
@@ -95,11 +96,11 @@
     if (bad) return;
     const go = document.getElementById('go'); go.disabled = true; go.textContent = t('o_creating');
     try {
-      const owner = { name, email, whatsapp: wa ? document.getElementById('cc').value + wa : '' };
-      const { id, key } = await STORE.create({ template: st.tpl, occasion: st.occ, pkg: st.buy ? st.pkg : 'trial', owner, ...defaults(st.occ, name) });
+      const owner = { name, email, whatsapp: wa ? document.getElementById('cc').value + wa : '', sendOnWhatsapp: !!(wa && document.getElementById('waSend').checked) };
+      const { id, key } = await STORE.create({ template: st.tpl, occasion: st.occ, pkg: S.freeMode ? 'vip' : st.buy ? st.pkg : 'trial', owner, ...defaults(st.occ, name) });
       // نحفظ روابط التحكم بالمتصفح حتى ما تضيع
       const mine = JSON.parse(SAFE_LS.getItem('my_invites') || '[]'); mine.unshift({ id, key, at: Date.now() }); SAFE_LS.setItem('my_invites', JSON.stringify(mine.slice(0, 20)));
-      location.href = st.buy ? `pay.html?id=${id}&key=${key}&pkg=${st.pkg}` : `edit.html?id=${id}&key=${key}&new=1`;
+      location.href = st.buy && !S.freeMode ? `pay.html?id=${id}&key=${key}&pkg=${st.pkg}` : `edit.html?id=${id}&key=${key}&new=1`;
     } catch (err) {
       go.disabled = false; render(); U.toast('⚠️ ' + err.message);
     }

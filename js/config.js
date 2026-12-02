@@ -15,6 +15,10 @@
    Site settings — change brand name, contacts and prices here
    ============================================================ */
 window.SITE = {
+  // 🎁 وضع التجربة المجانية: true = كلشي ببلاش (كل الباقات والتصاميم والمزايا، والأسعار تبين «مجاناً»)
+  //    حتى ترجع الأسعار والدفع: بدّلها إلى false
+  freeMode: true,
+
   brand: {
     name: 'ايمت',            // اسم المنصة يظهر بكل مكان
     prefix: 'منصة',          // الكلمة الصغيرة فوق الشعار
@@ -40,7 +44,7 @@ window.SITE = {
     vip:   { price: 45, icon: '👑' }
   },
 
-  // أسعار صرف تقريبية مقابل الدولار — حدّثها متى ما تريد
+  // أسعار صرف تقريبية مقابل الدولار — حدّثها وقت ما تحب
   currencies: [
     { code: 'IQD', rate: 1310,  ar: 'دينار عراقي',  ku: 'دیناری عێراقی', en: 'Iraqi dinar', sym: 'د.ع', round: 250 },
     { code: 'AED', rate: 3.67,  ar: 'درهم إماراتي', ku: 'دەرهەمی ئیماراتی', en: 'UAE dirham', sym: 'د.إ', round: 1 },
@@ -62,7 +66,7 @@ window.SITE = {
   // اتركها فارغة [] وراح يختفي القسم تلقائياً
   reviews: [],
 
-  // ١٣ خط عربي (كلها مجانية من Google Fonts) يختار منها صاحب الدعوة
+  // خطوط عربية (كلها مجانية من Google Fonts) يختار منها صاحب الدعوة
   fonts: [
     'Aref Ruqaa', 'Amiri', 'Reem Kufi', 'Rakkas', 'Lalezar', 'El Messiri', 'Marhey',
     'Cairo', 'Tajawal', 'Readex Pro', 'Scheherazade New', 'Lateef', 'Noto Kufi Arabic'

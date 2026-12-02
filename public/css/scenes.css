@@ -7,18 +7,18 @@
 .scene{container-type:inline-size}
 
 /* ---- باب ---- */
-.sc-door .sc-wall{position:absolute;inset:0;background:
+.scn-door .sc-wall{position:absolute;inset:0;background:
   repeating-linear-gradient(0deg,rgba(0,0,0,.06) 0 2px,transparent 2px 38px),
   repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 2px,transparent 2px 64px),
   linear-gradient(#d8c4a6,#b89f7d)}
-.sc-door .sc-vine{position:absolute;top:-4%;width:34%;height:80%;background:
+.scn-door .sc-vine{position:absolute;top:-4%;width:34%;height:80%;background:
   radial-gradient(circle at 20% 20%,var(--accent) 0 5%,transparent 6%),
   radial-gradient(circle at 60% 35%,var(--accent) 0 4%,transparent 5%),
   radial-gradient(circle at 35% 55%,var(--accent) 0 5%,transparent 6%),
   radial-gradient(circle at 75% 70%,var(--accent) 0 4%,transparent 5%),
   radial-gradient(circle at 45% 85%,var(--accent) 0 5%,transparent 6%),
   radial-gradient(circle at 50% 50%,#4d7a3a 0 55%,transparent 70%);filter:saturate(1.1);opacity:.95;z-index:3}
-.sc-door .sc-vine.l{left:-10%}.sc-door .sc-vine.r{right:-10%}
+.scn-door .sc-vine.l{left:-10%}.scn-door .sc-vine.r{right:-10%}
 .sc-doorframe{position:absolute;left:18%;right:18%;top:14%;bottom:13%;border-radius:50% 50% 0 0/22% 22% 0 0;
   background:#3a2618;box-shadow:inset 0 0 0 10px #c9b28d,0 10px 30px rgba(0,0,0,.35);display:flex;padding:10px 10px 0;perspective:900px;z-index:2}
 .sc-doorframe .leaf{flex:1;position:relative;background:linear-gradient(90deg,rgba(0,0,0,.18),transparent 30%,rgba(255,255,255,.06) 60%,rgba(0,0,0,.15)),var(--wood);
@@ -37,15 +37,15 @@
 @keyframes knock{30%{transform:translateX(2px)}60%{transform:translateX(-2px)}}
 
 /* ---- ستارة ---- */
-.sc-curtain .sc-stage{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#5a1a20,var(--bg) 70%)}
-.sc-curtain .sc-valance{position:absolute;top:0;left:0;right:0;height:13%;z-index:4;
+.scn-curtain .sc-stage{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#5a1a20,var(--bg) 70%)}
+.scn-curtain .sc-valance{position:absolute;top:0;left:0;right:0;height:13%;z-index:4;
   background:repeating-linear-gradient(90deg,rgba(0,0,0,.25) 0 6px,transparent 6px 26px),var(--curtain);
   border-bottom:4px solid var(--gold);border-radius:0 0 40% 40%/0 0 30% 30%}
-.sc-curtain .sc-drape{position:absolute;top:0;bottom:0;width:52%;z-index:3;transition:transform 2s cubic-bezier(.7,0,.3,1);
+.scn-curtain .sc-drape{position:absolute;top:0;bottom:0;width:52%;z-index:3;transition:transform 2s cubic-bezier(.7,0,.3,1);
   background:repeating-linear-gradient(90deg,rgba(0,0,0,.35) 0,rgba(255,255,255,.08) 18px,rgba(0,0,0,.35) 36px),var(--curtain)}
-.sc-curtain .sc-drape.l{left:0}.sc-curtain .sc-drape.r{right:0}
-.sc-curtain .sc-drape::after{content:"";position:absolute;bottom:22%;width:16px;height:46px;background:var(--gold);border-radius:4px 4px 12px 12px}
-.sc-curtain .sc-drape.l::after{right:10%}.sc-curtain .sc-drape.r::after{left:10%}
+.scn-curtain .sc-drape.l{left:0}.scn-curtain .sc-drape.r{right:0}
+.scn-curtain .sc-drape::after{content:"";position:absolute;bottom:22%;width:16px;height:46px;background:var(--gold);border-radius:4px 4px 12px 12px}
+.scn-curtain .sc-drape.l::after{right:10%}.scn-curtain .sc-drape.r::after{left:10%}
 .sc-monogram{position:absolute;top:30%;left:50%;transform:translateX(-50%);width:26%;aspect-ratio:1;border:2px solid var(--gold);border-radius:50%;
   display:grid;place-items:center;color:var(--gold);font-family:'Aref Ruqaa',serif;font-size:clamp(14px,7cqw,40px);z-index:5}
 .scene.open .sc-drape.l{transform:translateX(-96%)}
@@ -53,7 +53,7 @@
 .scene.open .sc-monogram{opacity:0;transition:opacity .6s}
 
 /* ---- ظرف ---- */
-.sc-envelope{background:radial-gradient(ellipse at 50% 30%,rgba(255,255,255,.6),var(--bg) 70%)}
+.scn-envelope{background:radial-gradient(ellipse at 50% 30%,rgba(255,255,255,.6),var(--bg) 70%)}
 .sc-env{position:absolute;left:10%;right:10%;top:24%;aspect-ratio:3/4.2;perspective:900px}
 .sc-env .env-back{position:absolute;inset:0;background:var(--env);border-radius:6px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
 .sc-env .env-letter{position:absolute;left:6%;right:6%;top:6%;bottom:6%;background:var(--paper);border-radius:4px;transition:transform 1.2s .9s ease;
@@ -70,7 +70,7 @@
 .scene.open .env-letter{transform:translateY(-55%)}
 
 /* ---- علبة الخاتم ---- */
-.sc-ringbox .sc-spot{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(255,255,255,.22),transparent 55%)}
+.scn-ringbox .sc-spot{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(255,255,255,.22),transparent 55%)}
 .sc-box{position:absolute;left:28%;right:28%;top:38%;aspect-ratio:1;perspective:700px}
 .box-base{position:absolute;left:0;right:0;bottom:0;height:55%;background:linear-gradient(var(--box),#2b0f1d);border-radius:8px 8px 14px 14px;box-shadow:0 18px 30px rgba(0,0,0,.45)}
 .box-ring{position:absolute;left:50%;top:-18%;width:46%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;border:5px solid var(--gold);
@@ -104,14 +104,14 @@
 .sc-sky i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 6px #fff;animation:twinkle 2.4s infinite}
 @keyframes twinkle{50%{opacity:.2;transform:scale(.6)}}
 .sc-moon{position:absolute;right:16%;top:12%;width:16%;aspect-ratio:1;border-radius:50%;box-shadow:-10px 6px 0 0 var(--gold);transform:rotate(-20deg)}
-.scene.open.sc-stars .sc-sky{transform:scale(1.4);transition:transform 2.4s ease}
+.scene.open.scn-stars .sc-sky{transform:scale(1.4);transition:transform 2.4s ease}
 
 /* ---- بتلات ---- */
 .sc-petals{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#fff,var(--bg) 75%)}
 .sc-petals i{position:absolute;top:-8%;width:14px;height:18px;background:var(--petal);border-radius:80% 0 80% 0;opacity:.85;animation:fall linear infinite}
 @keyframes fall{to{transform:translateY(118cqh) rotate(540deg) translateX(30px)}}
 .sc-frame{position:absolute;inset:12%;border:2px solid var(--gold);border-radius:12px;box-shadow:inset 0 0 0 6px rgba(255,255,255,.4)}
-.scene.open.sc-petals .sc-frame{transform:scale(1.2);opacity:0;transition:all 1.6s}
+.scene.open.scn-petals .sc-frame{transform:scale(1.2);opacity:0;transition:all 1.6s}
 
 /* ---- بالونات ---- */
 .sc-balloons{position:absolute;inset:0;background:linear-gradient(#fff6e9,#ffe4ec)}

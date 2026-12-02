@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كل القوالب · منصة ايمت</title>
+<link rel="icon" href="media/site/favicon.svg">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/scenes.css">
+</head>
+<body>
+<div id="hdr"></div>
+<main class="wrap sec">
+  <h2 data-i="tpl_h2"></h2>
+  <p class="sec-p" data-i="tpl_p"></p>
+  <div class="occ" id="flt" style="justify-content:center;margin-bottom:24px"></div>
+  <ul class="grid-t" id="grid" style="list-style:none;padding:0"></ul>
+</main>
+<div id="ftr"></div>
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/templates.js"></script>
+<script src="js/store.js"></script>
+<script src="js/common.js"></script>
+<script>
+(function () {
+  U.mount();
+  const T = TEMPLATES, t = I18N.t, L = U.L, esc = U.esc;
+  let occ = 'all';
+  function render() {
+    document.getElementById('flt').innerHTML = [{ id: 'all', ar: 'الكل', ku: 'هەموو', en: 'All' }, ...T.occasions].map(o =>
+      `<button type="button" aria-pressed="${o.id === occ}" data-o="${o.id}">${esc(o[I18N.lang] || o.ar)}</button>`).join('');
+    document.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { occ = b.dataset.o; render(); });
+    document.getElementById('grid').innerHTML = T.list.filter(x => occ === 'all' || x.occ === occ).map(tp => `
+      <li class="tcard"><a class="cover" href="i.html?demo=${tp.id}">${T.sceneHTML(tp, { names: L({ ar: 'علي & نور', ku: 'ئاری & ڕۆژ', en: 'Ali & Noor' }) })}</a>
+      <h4>${esc(L(tp.name))}</h4><p>${esc(L(tp.tag))}</p>
+      <div class="acts"><a href="order.html?tpl=${tp.id}&occ=${tp.occ}">${t('tpl_order')}</a><a href="i.html?demo=${tp.id}">${t('tpl_preview')}</a></div></li>`).join('');
+  }
+  render();
+})();
+</script>
+</body>
+</html>

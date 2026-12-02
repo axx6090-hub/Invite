@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>إتمام الطلب · منصة ايمت</title>
+<link rel="icon" href="media/site/favicon.svg">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div id="hdr"></div>
+<main class="form-page">
+  <h1 style="text-align:center;font-size:40px;margin-top:20px" data-i="p_h1"></h1>
+  <div class="form-card" id="box"></div>
+</main>
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/templates.js"></script>
+<script src="js/store.js"></script>
+<script src="js/common.js"></script>
+<script>
+(async function () {
+  U.mount({ minimal: true });
+  const q = new URLSearchParams(location.search), id = q.get('id'), key = q.get('key'), pkg = q.get('pkg') || 'full';
+  const t = I18N.t, S = SITE, box = document.getElementById('box');
+  const P = S.packages[pkg] || S.packages.full;
+  const back = 'edit.html?id=' + encodeURIComponent(id) + '&key=' + encodeURIComponent(key);
+  const msg = 'مرحباً 👋 أريد أفعّل دعوتي\nالباقة: ' + t('pkg_' + pkg) + ' (' + U.price(P.price) + ')\nرقم الدعوة: ' + id;
+  box.innerHTML = `
+    <div class="pkg" aria-pressed="true"><div class="row"><span>${P.icon} ${t('pkg_' + pkg)}</span><span dir="ltr">${U.price(P.price)}</span></div><small>${t('pkg_' + pkg + '_d')}</small></div>
+    <p class="note">${t('p_note')}</p>
+    ${S.brand.whatsapp ? `<a class="btn" style="background:#25d366;box-shadow:none" target="_blank" rel="noopener" href="https://wa.me/${S.brand.whatsapp}?text=${encodeURIComponent(msg)}">💬 ${t('p_wa')}</a>` : ''}
+    <a class="btn ghost" href="${back}">${t('p_back')}</a>
+    ${q.get('test') === '1' ? '<button class="btn dark" id="testPay">تفعيل تجريبي (للاختبار فقط)</button>' : ''}`;
+  const tp = document.getElementById('testPay');
+  if (tp) tp.onclick = async () => { try { await STORE.markPaid(id, key, pkg); location.href = back; } catch (e) { U.toast('⚠️ ' + e.message); } };
+  document.addEventListener('curchange', () => location.reload());
+})();
+</script>
+</body>
+</html>

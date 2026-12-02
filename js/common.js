@@ -17,6 +17,7 @@
 
   function header(opts) {
     opts = opts || {};
+    if (opts.bare) return `<header class="hdr-bare"><a class="logo" href="index.html"><small>${esc(S.brand.prefix)}</small><b>${esc(S.brand.name)}</b></a></header>`;
     const langs = Object.entries(I18N.langs).map(([k, v]) => `<button data-lang="${k}" class="${k === I18N.lang ? 'on' : ''}">${v.langName}</button>`).join('');
     const curs = S.currencies.map(c => `<option value="${c.code}" ${c.code === currency().code ? 'selected' : ''}>${esc(c[I18N.lang] || c.ar)}</option>`).join('');
     return `<header class="hdr"><div class="wrap">
@@ -33,8 +34,15 @@
         <a href="index.html#faq" data-i="nav_faq"></a><a href="order.html" class="btn" data-i="nav_order"></a>
       </nav></div>`;
   }
-  function footer() {
+  function footer(opts) {
     const b = S.brand;
+    if (opts && opts.miniFooter) return `<footer class="foot-mini"><div class="wrap">
+      <p data-i="ft_paysafe"></p>
+      <div class="paylogos"><span class="pl-visa">VISA</span><span class="pl-mc"><i></i><i></i>mastercard</span><span class="pl-ap"> Pay</span><span class="pl-gp"><b>G</b>oogle Pay</span></div>
+      <nav><a href="legal.html#privacy" data-i="ft_privacy"></a><a href="legal.html#terms" data-i="ft_terms"></a><a href="legal.html#refund" data-i="ft_refund"></a></nav>
+      <small dir="ltr">${esc(b.email)}</small>
+      ${b.company ? `<small>${esc(b.company)}</small>` : ''}
+    </div></footer>`;
     return `<footer class="foot"><div class="wrap">
       <a class="logo" href="index.html"><small>${esc(b.prefix)}</small><b>${esc(b.name)}</b></a>
       <nav><a href="index.html#templates" data-i="nav_templates"></a><a href="index.html#pricing" data-i="nav_pricing"></a><a href="order.html" data-i="nav_order"></a>
@@ -66,7 +74,7 @@
     // دعم /ku و /en
     const m = location.pathname.match(/\/(ku|en)\/?$/); if (m && !new URLSearchParams(location.search).get('lang')) { SAFE_LS.setItem('lang', m[1]); }
     document.getElementById('hdr').innerHTML = header(opts);
-    const f = document.getElementById('ftr'); if (f) f.innerHTML = footer();
+    const f = document.getElementById('ftr'); if (f) f.innerHTML = footer(opts);
     I18N.apply(); wire();
   }
   function toast(msg) {

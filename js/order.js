@@ -6,7 +6,9 @@
   const CC = [['+964', '🇮🇶'], ['+966', '🇸🇦'], ['+971', '🇦🇪'], ['+974', '🇶🇦'], ['+965', '🇰🇼'], ['+973', '🇧🇭'], ['+968', '🇴🇲'], ['+962', '🇯🇴'], ['+961', '🇱🇧'], ['+963', '🇸🇾'], ['+20', '🇪🇬'], ['+90', '🇹🇷'], ['+49', '🇩🇪'], ['+44', '🇬🇧'], ['+1', '🇺🇸']];
   const LISTS = { basic: ['pb1', 'pb2', 'pb3'], full: ['pf1', 'pf2', 'pf3'], vip: ['pv1', 'pv2', 'pv3'] };
 
-  U.mount({ minimal: true });
+  U.mount({ bare: true, miniFooter: true });
+  const pkn = document.getElementById('pkNext');
+  if (pkn) pkn.onclick = () => { const pk = document.getElementById('picker'); pk.scrollBy({ left: (document.dir === 'rtl' ? -1 : 1) * 230, behavior: 'smooth' }); };
   document.getElementById('cc').innerHTML = CC.map(([c, f]) => `<option value="${c}">${f} ${c}</option>`).join('');
 
   function render() {

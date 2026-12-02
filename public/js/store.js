@@ -17,8 +17,8 @@
 
   /* ---------- النسخة المحلية ---------- */
   const LS = 'aymt_db_v1';
-  const db = () => JSON.parse(localStorage.getItem(LS) || '{"invites":{}}');
-  const save = d => localStorage.setItem(LS, JSON.stringify(d));
+  const db = () => JSON.parse(SAFE_LS.getItem(LS) || '{"invites":{}}');
+  const save = d => SAFE_LS.setItem(LS, JSON.stringify(d));
   const rid = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => 'abcdefghjkmnpqrstuvwxyz23456789'[b % 31]).join('');
   const pub = inv => { if (!inv) return null; const { key, owner, ...rest } = inv; return { ...rest, rsvps: undefined, wishes: (inv.wishes || []).filter(w => !w.hidden) }; };
 

@@ -37,7 +37,7 @@
     else if (id) inv = await STORE.get(id);
     if (!inv) { app.innerHTML = `<div class="msg">💌<br>${I18N.t('i_not_found')}</div>`; document.documentElement.classList.remove('locked'); return; }
     // لغة الدعوة: لغة صاحبها إلا إذا الضيف اختار ?lang
-    if (!q.get('lang') && inv.lang && inv.lang !== I18N.lang) { localStorage.setItem('lang', inv.lang); location.reload(); return; }
+    if (!q.get('lang') && inv.lang && inv.lang !== I18N.lang) { I18N.setLang(inv.lang); }
     t = I18N.t;
     tp = T.byId(inv.template);
     render();
@@ -164,7 +164,7 @@
   }
 
   function rsvpHTML() {
-    const done = localStorage.getItem('rsvp_' + inv.id + '_' + guest);
+    const done = SAFE_LS.getItem('rsvp_' + inv.id + '_' + guest);
     return `<section class="card reveal" id="rsvpBox"><h2>${t('i_rsvp')}</h2><p style="margin-top:0">${t('i_rsvp_p')}</p>
       ${done ? `<p>✅ ${t('i_thanks')}</p>` : `<form class="rsvp" id="rsvpForm">
         <label>${t('i_your_name')}<input name="name" required value="${esc(guest)}" autocomplete="name"></label>
@@ -227,7 +227,7 @@
         if (demoId) { document.getElementById('rsvpBox').innerHTML = `<h2>${t('i_rsvp')}</h2><p>✅ ${t('i_thanks')}</p>`; return; }
         try {
           await STORE.rsvp(inv.id, { name: fd.get('name').trim(), status, companions: comp, message: fd.get('message').trim(), guest });
-          localStorage.setItem('rsvp_' + inv.id + '_' + guest, '1');
+          SAFE_LS.setItem('rsvp_' + inv.id + '_' + guest, '1');
           document.getElementById('rsvpBox').innerHTML = `<h2>${t('i_rsvp')}</h2><p>✅ ${t('i_thanks')}</p>`;
         } catch (err) {
           U.toast(err.message === 'already' ? t('i_already') : '⚠️ ' + err.message);

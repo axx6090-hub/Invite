@@ -296,12 +296,12 @@
 
   function getLang() {
     const u = new URLSearchParams(location.search).get('lang');
-    const l = u || localStorage.getItem('lang') || 'ar';
+    const l = u || SAFE_LS.getItem('lang') || 'ar';
     return D[l] ? l : 'ar';
   }
   let lang = getLang();
   function t(k) { return (D[lang] && D[lang][k]) || D.ar[k] || k; }
-  function setLang(l) { if (!D[l]) return; localStorage.setItem('lang', l); lang = l; apply(); document.dispatchEvent(new CustomEvent('langchange')); }
+  function setLang(l) { if (!D[l]) return; SAFE_LS.setItem('lang', l); lang = l; apply(); document.dispatchEvent(new CustomEvent('langchange')); }
   function apply(root) {
     document.documentElement.lang = lang === 'ku' ? 'ckb' : lang;
     document.documentElement.dir = D[lang].dir;

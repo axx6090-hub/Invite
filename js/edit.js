@@ -59,8 +59,8 @@
         return `
           <div class="gstats"><div><b>${people}</b><small>${t('g_people')}</small></div><div><b class="st-yes">${yes.length}</b><small>${t('g_yes')}</small></div><div><b class="st-maybe">${mb.length}</b><small>${t('g_maybe')}</small></div><div><b class="st-no">${no.length}</b><small>${t('g_no')}</small></div></div>
           <h3 style="font-size:22px">${t('g_list')}</h3>
-          ${r.length ? `<table class="gtable"><tr><th>#</th><th>${t('i_your_name')}</th><th>${t('i_attend')}</th><th>+</th></tr>${r.map((x, i) =>
-            `<tr><td>${i + 1}</td><td>${esc(x.name)}${x.guest && x.guest !== x.name ? ` <small>(${esc(x.guest)})</small>` : ''}</td><td class="st-${x.status}">${t(x.status)}</td><td>${+x.companions || 0}</td></tr>`).join('')}</table>` : `<p class="note">${t('g_empty')}</p>`}
+          ${r.length ? `<div class="gtable-wrap"><table class="gtable"><tr><th>#</th><th>${t('g_c_name')}</th><th>${t('g_c_st')}</th><th>${t('g_c_comp')}</th></tr>${r.map((x, i) =>
+            `<tr><td>${i + 1}</td><td>${esc(x.name)}${x.guest && x.guest !== x.name ? ` <small>(${esc(x.guest)})</small>` : ''}</td><td class="st-${x.status}">${t(x.status)}</td><td>${+x.companions || 0}</td></tr>`).join('')}</table></div>` : `<p class="note">${t('g_empty')}</p>`}
           ${vip() ? `<h3 style="font-size:22px;margin-top:10px">${t('g_links')}</h3><p class="note" style="text-align:start">${t('g_links_p')}</p>
           <div class="field"><textarea id="guestNames" placeholder="أحمد وعائلته&#10;سارة علي">${esc(inv.guestList || '')}</textarea></div>
           <button type="button" class="btn ghost" id="mkLinks">${t('g_make')}</button><div class="qr-list" id="qrList"></div>` : ''}`;
@@ -92,7 +92,7 @@
     root.innerHTML = `
       <div class="edit-layout">
         <div>
-          <h1 style="font-size:34px;margin-top:10px">${t('e_title')} — ${esc(inv.n1)}${inv.n2 ? ' & ' + esc(inv.n2) : ''}</h1>
+          <h1 id="eTitle" style="font-size:34px;margin-top:10px">${t('e_title')} — ${esc(inv.n1)}${inv.n2 ? ' & ' + esc(inv.n2) : ''}</h1>
           <p class="note" style="text-align:start;margin-bottom:12px">🔐 ${t('e_secret')}</p>
           ${!inv.paid ? `<div class="banner" style="margin-bottom:12px"><span>⏳ ${t('e_unpaid')}</span><a class="btn sm" href="pay.html?id=${id}&key=${key}&pkg=${inv.pkg === 'trial' ? 'full' : inv.pkg}">${t('e_activate')}</a></div>` : ''}
           <div class="linkbox" style="margin-bottom:12px"><code>${esc(U.inviteUrl(id))}</code><a class="btn sm ghost" target="_blank" href="${esc(U.inviteUrl(id))}">${t('e_view')}</a><button class="btn sm" data-copy="${esc(U.inviteUrl(id))}">${t('e_copy')}</button></div>
@@ -146,6 +146,7 @@
       const { rsvps, wishes, photos, ...data } = inv;
       await STORE.update(id, key, data);
       U.toast(t('e_saved'));
+      const h = document.getElementById('eTitle'); if (h) h.textContent = t('e_title') + ' — ' + (inv.n1 || '') + (inv.n2 ? ' & ' + inv.n2 : '');
       const f = document.getElementById('prev'); if (f) f.src = f.src;
       if (rerender) render();
     } catch (e) { U.toast('⚠️ ' + e.message); }

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>جهّز دعوتك · منصة ايمت</title>
+<link rel="icon" href="media/site/favicon.svg">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/scenes.css">
+</head>
+<body>
+<div id="hdr"></div>
+<main class="form-page">
+  <div class="seg" role="tablist">
+    <button role="tab" id="tabTry"><b data-i="o_try"></b><small data-i="o_try_s"></small></button>
+    <button role="tab" id="tabBuy"><b data-i="o_buy"></b><small id="buyFrom"></small></button>
+  </div>
+  <h1 id="oh1" style="font-size:clamp(30px,6vw,42px);text-align:center"></h1>
+  <p id="op" class="sec-p" style="margin-bottom:20px"></p>
+
+  <form class="form-card" id="f" novalidate>
+    <div class="mini-steps" id="trySteps">
+      <b data-i="o_steps_t"></b>
+      <div><i>1</i><span data-i="o_s1"></span></div><div><i>2</i><span data-i="o_s2"></span></div><div><i>3</i><span data-i="o_s3"></span></div>
+    </div>
+    <div class="pkgs" id="pkgs" hidden></div>
+    <strong id="dataTitle" hidden data-i="o_data"></strong>
+
+    <div class="field"><label for="name" data-i="o_name"></label><input id="name" autocomplete="name" data-ip="o_name_ph"><div class="err" id="eName"></div></div>
+    <div class="field"><label for="email"><span data-i="o_email"></span> <small data-i="o_email_h"></small></label><input id="email" type="email" autocomplete="email" placeholder="name@example.com" dir="ltr"><div class="err" id="eEmail"></div></div>
+    <div class="field"><label for="wa"><span data-i="o_wa"></span> <small data-i="o_opt"></small></label>
+      <div style="display:flex;gap:8px" dir="ltr"><select id="cc" class="inp" style="width:120px"></select><input id="wa" type="tel" inputmode="tel" placeholder="7XX XXX XXXX"></div></div>
+
+    <div class="field"><label data-i="o_occ"></label><div class="occ" id="occ"></div></div>
+
+    <div class="field">
+      <label><span data-i="o_pick"></span> <small>‹ <span id="tplCount"></span> — <span data-i="o_pick_h"></span></small></label>
+      <div class="picker" id="picker"></div>
+      <p class="note" id="changeLater" hidden data-i="o_change_later"></p>
+    </div>
+
+    <div id="buyBar" hidden style="display:flex;justify-content:space-between;font-weight:700;font-size:18px"><span id="buyPkg"></span><span id="buyPrice" dir="ltr"></span></div>
+    <button class="btn" type="submit" id="go"></button>
+    <p class="note" id="goNote"></p>
+    <button type="button" class="btn ghost" id="stillBtn" hidden data-i="o_still"></button>
+  </form>
+</main>
+<div id="ftr"></div>
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/templates.js"></script>
+<script src="js/store.js"></script>
+<script src="js/common.js"></script>
+<script src="js/order.js"></script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>منصة ايمت · دعوات إلكترونية لكل مناسبة</title>
+<meta name="description" content="دعوات إلكترونية بأنميشن، تأكيد حضور، عدّاد، خريطة ورابط تحكم — لكل الأعراس والخطوبات والمناسبات.">
+<meta property="og:title" content="منصة ايمت · دعوات إلكترونية لكل مناسبة">
+<meta property="og:image" content="media/site/og.jpg">
+<meta name="theme-color" content="#fdf7f0">
+<link rel="icon" href="media/site/favicon.svg">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/scenes.css">
+</head>
+<body>
+<div id="hdr"></div>
+
+<main>
+  <!-- ١) الهيرو -->
+  <section class="hero">
+    <div class="dots" aria-hidden="true">
+      <i style="width:16px;height:16px;background:var(--mint);top:70px;inset-inline-start:6%"></i>
+      <i style="width:12px;height:12px;background:var(--pink);top:190px;inset-inline-end:7%;border-radius:3px"></i>
+      <i style="width:10px;height:10px;background:var(--pink);top:300px;inset-inline-start:4%"></i>
+      <i style="width:12px;height:12px;background:var(--sun);top:420px;inset-inline-start:12%;transform:rotate(45deg);border-radius:2px"></i>
+    </div>
+    <div class="wrap">
+      <span class="pill" data-i="hero_badge"></span>
+      <h1><span data-i="hero_h1a"></span><span data-i="hero_h1b"></span></h1>
+      <p data-i="hero_p"></p>
+      <a class="btn" href="#templates" data-i="hero_cta"></a>
+      <div class="phones" id="heroPhones"></div>
+      <div class="stats" id="stats"></div>
+    </div>
+  </section>
+
+  <!-- ٢) القوالب -->
+  <section class="sec" id="templates">
+    <div class="wrap">
+      <h2 data-i="tpl_h2"></h2>
+      <p class="sec-p" data-i="tpl_p"></p>
+      <div class="rail-head"><h3 data-i="tpl_best"></h3><span data-i="swipe"></span></div>
+      <ul class="rail" id="railBest"></ul>
+      <div class="rail-head"><h3 data-i="tpl_new"></h3><span data-i="swipe"></span></div>
+      <ul class="rail" id="railNew"></ul>
+      <p class="center"><a class="btn ghost" href="templates.html" data-i="tpl_all"></a></p>
+    </div>
+  </section>
+
+  <!-- ٣) آراء الزبائن -->
+  <section class="sec" id="reviews">
+    <div class="wrap">
+      <h2 data-i="rev_h2"></h2>
+      <p class="sec-p" data-i="rev_p"></p>
+      <div id="revBox"></div>
+      <p class="center" style="margin-top:26px"><a class="btn" href="order.html" data-i="rev_cta"></a></p>
+    </div>
+  </section>
+
+  <!-- ٤) كيف نشتغل -->
+  <section class="sec" id="how">
+    <div class="wrap">
+      <h2 data-i="how_h2"></h2>
+      <p class="sec-p" data-i="how_p"></p>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><div class="ic" style="background:#fff0f4">✍️</div><h3 data-i="how1_t"></h3><p data-i="how1_p"></p></div>
+        <div class="step"><span class="n">2</span><div class="ic" style="background:#eefbf7">👀</div><h3 data-i="how2_t"></h3><p data-i="how2_p"></p></div>
+        <div class="step"><span class="n">3</span><div class="ic" style="background:#fff6e5">💳</div><h3 data-i="how3_t"></h3><p data-i="how3_p"></p></div>
+        <div class="step"><span class="n">4</span><div class="ic" style="background:#f1efff">📲</div><h3 data-i="how4_t"></h3><p data-i="how4_p"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ٥) دعوتك بيدك (فيديو لوحة التحكم) -->
+  <section class="sec">
+    <div class="wrap split">
+      <div>
+        <h2 data-i="ctl_h2"></h2>
+        <p style="color:var(--muted)" data-i="ctl_p"></p>
+        <ul class="checks"><li><i>✓</i><span data-i="ctl_1"></span></li><li><i>✓</i><span data-i="ctl_2"></span></li><li><i>✓</i><span data-i="ctl_3"></span></li></ul>
+      </div>
+      <div>
+        <!-- 🎬 مكان فيديو: media/site/control-demo.mp4 (تسجيل شاشة لرابط التحكم) -->
+        <div class="media-slot" id="ctlVideo" data-src="media/site/control-demo.mp4"><div class="ph">🎬<br><span data-i="ctl_cap"></span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ٦) هكذا توصل الدعوة -->
+  <section class="sec">
+    <div class="wrap split rev-order">
+      <div>
+        <div class="chat" role="img" aria-label="">
+          <div class="chat-top"><span>‹</span><div class="av">💍</div><div><b id="chatNames"></b><small data-i="chat_online"></small></div></div>
+          <div class="chat-body">
+            <div class="day" data-i="chat_today"></div>
+            <div class="bubble">
+              <div class="card"><div class="thumb" id="chatThumb"></div>
+                <div class="txt"><strong id="chatTitle"></strong><br><span id="chatDate"></span><em id="chatDomain"></em></div></div>
+              <p data-i="chat_msg"></p><time>12:49</time>
+            </div>
+            <div class="bubble out"><p data-i="chat_reply"></p><time>12:51 ✓✓</time></div>
+          </div>
+        </div>
+        <p class="cap" data-i="dlv_cap"></p>
+      </div>
+      <div>
+        <h2 data-i="dlv_h2"></h2>
+        <p style="color:var(--muted)" data-i="dlv_p"></p>
+        <ul class="checks"><li><i>✓</i><span data-i="dlv_1"></span></li><li><i>✓</i><span data-i="dlv_2"></span></li><li><i>✓</i><span data-i="dlv_3"></span></li><li><i>✓</i><span data-i="dlv_4"></span></li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ٧) المزايا -->
+  <section class="sec" aria-labelledby="ftH">
+    <div class="wrap">
+      <span class="kicker" data-i="ft_kicker"></span>
+      <h2 id="ftH" data-i="ft_h2"></h2>
+      <p class="sec-p" data-i="ft_p"></p>
+      <div class="feat">
+        <div class="tabs" role="tablist" id="featTabs"></div>
+        <div class="panel" role="tabpanel" id="featPanel"></div>
+      </div>
+      <div class="more">
+        <span style="font-size:28px">✨</span>
+        <div style="flex:1;min-width:200px"><strong data-i="ft_more"></strong><div style="color:var(--muted);font-size:14px" data-i="ft_more_s"></div></div>
+        <div class="chips"><span class="chip">⏳ <span data-i="x_countdown"></span></span><span class="chip">📍 <span data-i="x_map"></span></span><span class="chip">🗓️ <span data-i="x_program"></span></span><span class="chip">🔗 <span data-i="x_share"></span></span><span class="chip">🔐 <span data-i="x_control"></span></span><span class="chip">🎨 <span data-i="x_custom"></span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ٨) الأسعار -->
+  <section class="sec" id="pricing">
+    <div class="wrap">
+      <h2 data-i="pr_h2"></h2>
+      <p class="sec-p" data-i="pr_p"></p>
+      <div class="plans" id="plans"></div>
+      <div class="paybox">
+        <h3 data-i="pay_h3"></h3>
+        <p style="color:var(--muted);margin:4px 0" data-i="pay_p"></p>
+        <div class="paylogos"><span>VISA</span><span>Mastercard</span><span> Pay</span><span>G Pay</span></div>
+        <p style="font-size:14px;color:var(--muted);margin:0" data-i="pay_sec"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ٩) الأسئلة -->
+  <section class="sec" id="faq">
+    <div class="wrap">
+      <h2 data-i="faq_h2" style="margin-bottom:24px"></h2>
+      <div class="faq">
+        <details><summary data-i="q1"></summary><p data-i="a1"></p></details>
+        <details><summary data-i="q2"></summary><p data-i="a2"></p></details>
+        <details><summary data-i="q3"></summary><p data-i="a3"></p></details>
+        <details><summary data-i="q4"></summary><p data-i="a4"></p></details>
+        <details><summary data-i="q5"></summary><p data-i="a5"></p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ١٠) دعوة أخيرة -->
+  <section class="wrap">
+    <div class="final">
+      <span class="k">✨ <span data-i="cta_kicker"></span></span>
+      <h2 data-i="cta_h2"></h2>
+      <p data-i="cta_p"></p>
+      <a class="btn" href="order.html" data-i="cta_btn"></a>
+    </div>
+  </section>
+</main>
+
+<div id="ftr"></div>
+<div class="sticky"><a class="btn" href="order.html" id="stickyBtn"></a><a class="wa" id="stickyWa" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a></div>
+
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/templates.js"></script>
+<script src="js/store.js"></script>
+<script src="js/common.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

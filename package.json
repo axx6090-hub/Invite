@@ -1,0 +1,10 @@
+{
+  "name": "aymt-invite",
+  "version": "1.0.0",
+  "description": "ايمت - منصة دعوات رقمية (عربي / كوردي / English)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "license": "UNLICENSED",
+  "private": true
+}

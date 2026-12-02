@@ -50,6 +50,8 @@ curl -X POST https://your-server.com/api/invites/<id>/paid -H "x-admin: <ADMIN_K
 
 للتجربة على GitHub Pages: افتح `pay.html?...&test=1` يطلع زر تفعيل تجريبي.
 
+> بعد أي تعديل على ملفات css أو js، غيّر رقم `?v=2` بالصفحات (مثلا `?v=3`) حتى المتصفحات تجيب النسخة الجديدة.
+
 ## الخطوط
 
 Rakkas للعناوين، Readex Pro للنصوص، Aref Ruqaa للأسماء، و13 خط عربي من Google Fonts يختار منها صاحب الدعوة.

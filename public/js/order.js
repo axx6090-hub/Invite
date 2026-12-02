@@ -16,7 +16,7 @@
     document.getElementById('tabBuy').setAttribute('aria-selected', st.buy);
     document.getElementById('buyFrom').textContent = S.freeMode ? t('free') : t('o_buy_s') + ' ' + U.price(S.packages.basic.price);
     document.getElementById('oh1').textContent = t(st.buy ? 'o_h1_buy' : 'o_h1_try');
-    document.getElementById('op').textContent = t(st.buy ? 'o_p_buy' : 'o_p_try');
+    document.getElementById('op').textContent = (st.buy && S.freeMode) ? t('free_note') : t(st.buy ? 'o_p_buy' : 'o_p_try');
     document.getElementById('trySteps').hidden = st.buy;
     document.getElementById('pkgs').hidden = !st.buy;
     document.getElementById('dataTitle').hidden = !st.buy;

@@ -148,7 +148,7 @@
     let grain = ''; for (let gx = x0 + 6; gx < x1; gx += 9) grain += `<line x1="${gx}" y1="150" x2="${gx + 2}" y2="640" stroke="rgba(0,0,0,.07)" stroke-width="1.2"/>`;
     const hx = L ? 190 : 206;
     return `<g class="lf ${side}">
-      <path d="${shape}" fill="url(#wd${id})"/>${grain}
+      <path d="${shape}" style="fill:var(--wood)"/><path d="${shape}" fill="url(#wd${id})"/>${grain}
       <path d="${L ? `M${px},420 V250 A${pw / 2 + 30},${pw / 2 + 30} 0 0 1 ${px + pw},212 V420 Z` : `M${px},420 V212 A${pw / 2 + 30},${pw / 2 + 30} 0 0 1 ${px + pw},250 V420 Z`}" fill="rgba(0,0,0,.12)" stroke="rgba(0,0,0,.35)" stroke-width="2.5"/>
       ${carving(px, 226, pw, 186)}
       <rect x="${px}" y="448" width="${pw}" height="160" rx="6" fill="rgba(0,0,0,.12)" stroke="rgba(0,0,0,.35)" stroke-width="2.5"/>
@@ -166,7 +166,7 @@
       <defs>
         <pattern id="bk${id}" width="64" height="32" patternUnits="userSpaceOnUse"><rect width="64" height="32" fill="#d9c7a7"/>
           <path d="M0,0.5 H64 M0,16.5 H64 M0.5,0 V16 M32.5,16 V32" stroke="rgba(90,60,30,.22)" stroke-width="1.4"/></pattern>
-        <linearGradient id="wd${id}" x1="0" x2="1"><stop offset="0" style="stop-color:var(--wood)" stop-opacity="1"/><stop offset=".5" stop-color="#fff" stop-opacity=".0"/><stop offset="1" style="stop-color:var(--wood)"/></linearGradient>
+        <linearGradient id="wd${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>
         <linearGradient id="sh${id}" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".45" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
         <radialGradient id="gl${id}" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#fffbe9"/><stop offset=".45" stop-color="#f6dca2"/><stop offset="1" stop-color="#b98a4e"/></radialGradient>
         <clipPath id="cp${id}"><path d="M80,640 V272 A120,120 0 0 1 320,272 V640 Z"/></clipPath>

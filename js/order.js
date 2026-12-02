@@ -96,7 +96,7 @@
       const owner = { name, email, whatsapp: wa ? document.getElementById('cc').value + wa : '' };
       const { id, key } = await STORE.create({ template: st.tpl, occasion: st.occ, pkg: st.buy ? st.pkg : 'trial', owner, ...defaults(st.occ, name) });
       // نحفظ روابط التحكم بالمتصفح حتى ما تضيع
-      const mine = JSON.parse(localStorage.getItem('my_invites') || '[]'); mine.unshift({ id, key, at: Date.now() }); localStorage.setItem('my_invites', JSON.stringify(mine.slice(0, 20)));
+      const mine = JSON.parse(SAFE_LS.getItem('my_invites') || '[]'); mine.unshift({ id, key, at: Date.now() }); SAFE_LS.setItem('my_invites', JSON.stringify(mine.slice(0, 20)));
       location.href = st.buy ? `pay.html?id=${id}&key=${key}&pkg=${st.pkg}` : `edit.html?id=${id}&key=${key}&new=1`;
     } catch (err) {
       go.disabled = false; render(); U.toast('⚠️ ' + err.message);

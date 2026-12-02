@@ -1,3 +1,15 @@
+/* تخزين آمن: بعض متصفحات التطبيقات (واتساب، إنستغرام، تيليغرام...) تمنع localStorage،
+   فإذا ممنوع نحفظ بالذاكرة حتى الصفحة تشتغل عادي */
+(function () {
+  var mem = {}, ok = false;
+  try { var t = '__t'; window.localStorage.setItem(t, '1'); window.localStorage.removeItem(t); ok = true; } catch (e) {}
+  window.SAFE_LS = ok ? window.localStorage : {
+    getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+    setItem: function (k, v) { mem[k] = String(v); },
+    removeItem: function (k) { delete mem[k]; }
+  };
+  window.SAFE_LS_OK = ok;
+})();
 /* ============================================================
    إعدادات الموقع — غيّر هنا الاسم والتواصل والأسعار
    Site settings — change brand name, contacts and prices here

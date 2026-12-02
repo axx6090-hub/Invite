@@ -7,6 +7,12 @@
   --display:'Rakkas',serif; --body:'Readex Pro',system-ui,sans-serif;
 }
 *{box-sizing:border-box}
+/* ---------- حماية الموبايل: لا شي يطلع برا الشاشة ---------- */
+[hidden]{display:none!important}
+html,body{max-width:100%;overflow-x:hidden}
+.form-card>*,.field,.field>*,.wrap>*,.feat>*,.split>*,.plans>*,.steps>*{min-width:0}
+.picker,.rail{max-width:100%}
+
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.7;-webkit-font-smoothing:antialiased;
   background-image:radial-gradient(rgba(42,33,64,.06) 1px,transparent 1.2px);background-size:22px 22px}

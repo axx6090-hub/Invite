@@ -5,7 +5,7 @@
   const L = o => (o && (o[I18N.lang] || o.ar)) || '';
 
   function currency() {
-    const c = localStorage.getItem('cur') || S.defaultCurrency;
+    const c = SAFE_LS.getItem('cur') || S.defaultCurrency;
     return S.currencies.find(x => x.code === c) || S.currencies.find(x => x.code === 'USD');
   }
   function price(usd) {
@@ -57,14 +57,14 @@
     document.addEventListener('click', () => ll && ll.classList.remove('open'));
     document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { I18N.setLang(b.dataset.lang); const p = new URLSearchParams(location.search); p.set('lang', b.dataset.lang); location.search = p.toString(); });
     const cs = document.getElementById('curSel');
-    if (cs) cs.onchange = () => { localStorage.setItem('cur', cs.value); document.dispatchEvent(new CustomEvent('curchange')); };
+    if (cs) cs.onchange = () => { SAFE_LS.setItem('cur', cs.value); document.dispatchEvent(new CustomEvent('curchange')); };
     const mb = document.getElementById('menuBtn'), dr = document.getElementById('drawer');
     if (mb) mb.onclick = () => dr.classList.add('open');
     if (dr) dr.onclick = e => { if (e.target === dr || e.target.tagName === 'A') dr.classList.remove('open'); };
   }
   function mount(opts) {
     // دعم /ku و /en
-    const m = location.pathname.match(/\/(ku|en)\/?$/); if (m && !new URLSearchParams(location.search).get('lang')) { localStorage.setItem('lang', m[1]); }
+    const m = location.pathname.match(/\/(ku|en)\/?$/); if (m && !new URLSearchParams(location.search).get('lang')) { SAFE_LS.setItem('lang', m[1]); }
     document.getElementById('hdr').innerHTML = header(opts);
     const f = document.getElementById('ftr'); if (f) f.innerHTML = footer();
     I18N.apply(); wire();

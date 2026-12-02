@@ -109,7 +109,7 @@
       const media = /\.mp4$/.test(t.cover)
         ? `<video class="sc-media" src="${t.cover}" autoplay muted loop playsinline></video>`
         : `<img class="sc-media" src="${t.cover}" alt="">`;
-      return `<div class="scene sc-${t.scene} has-media" style="${vars}">${media}${label(names, hint)}</div>`;
+      return `<div class="scene scn-${t.scene} has-media" style="${vars}">${media}${label(names, hint)}</div>`;
     }
     let art = '';
     switch (t.scene) {
@@ -143,7 +143,7 @@
       case 'cap':
         art = `<div class="sc-sky"></div><div class="sc-cap"><div class="cap-top"></div><div class="cap-base"></div><div class="cap-tassel"></div></div>`; break;
     }
-    return `<div class="scene sc-${t.scene}" style="${vars}">${art}${label(names, hint)}</div>`;
+    return `<div class="scene scn-${t.scene}" style="${vars}">${art}${label(names, hint)}</div>`;
   }
   function label(names, hint) {
     if (!names && !hint) return '';
